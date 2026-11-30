@@ -14,7 +14,9 @@ async function getPlants() {
       throw new Error('Erreur lors du chargement des plantes')
     }
 
-    plants = await response.json()
+    const data = await response.json()
+
+    plants = data.plants
 
     displayPlants(plants)
   } catch (error) {
