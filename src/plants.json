@@ -1,0 +1,103 @@
+
+[
+  {
+    "id": "1",
+    "nom": "Menthe verte",
+    "nomScientifique": "Mentha spicata",
+    "categorie": "Aromatique",
+    "exposition": "Mi-ombre",
+    "quantite": 8,
+    "prix": 15,
+    "image": ""
+  },
+  {
+    "id": "2",
+    "nom": "Lavande",
+    "nomScientifique": "Lavandula angustifolia",
+    "categorie": "Aromatique",
+    "exposition": "Plein soleil",
+    "quantite": 4,
+    "prix": 35,
+    "image": ""
+  },
+  {
+    "id": "3",
+    "nom": "Monstera",
+    "nomScientifique": "Monstera deliciosa",
+    "categorie": "Intérieur",
+    "exposition": "Lumière indirecte",
+    "quantite": 12,
+    "prix": 120,
+    "image": ""
+  },
+  {
+    "id": "4",
+    "nom": "Ficus",
+    "nomScientifique": "Ficus elastica",
+    "categorie": "Intérieur",
+    "exposition": "Lumière indirecte",
+    "quantite": 6,
+    "prix": 90,
+    "image": ""
+  },
+  {
+    "id": "5",
+    "nom": "Citronnier",
+    "nomScientifique": "Citrus limon",
+    "categorie": "Arbre fruitier",
+    "exposition": "Plein soleil",
+    "quantite": 3,
+    "prix": 180,
+    "image": ""
+  },
+  {
+    "id": "6",
+    "nom": "Olivier",
+    "nomScientifique": "Olea europaea",
+    "categorie": "Arbre fruitier",
+    "exposition": "Plein soleil",
+    "quantite": 10,
+    "prix": 250,
+    "image": ""
+  },
+  {
+    "id": "7",
+    "nom": "Aloe Vera",
+    "nomScientifique": "Aloe barbadensis miller",
+    "categorie": "Succulente",
+    "exposition": "Plein soleil",
+    "quantite": 5,
+    "prix": 45,
+    "image": ""
+  },
+  {
+    "id": "8",
+    "nom": "Cactus",
+    "nomScientifique": "Cactaceae",
+    "categorie": "Succulente",
+    "exposition": "Plein soleil",
+    "quantite": 15,
+    "prix": 30,
+    "image": ""
+  },
+  {
+    "id": "9",
+    "nom": "Romarin",
+    "nomScientifique": "Salvia rosmarinus",
+    "categorie": "Aromatique",
+    "exposition": "Plein soleil",
+    "quantite": 7,
+    "prix": 20,
+    "image": ""
+  },
+  {
+    "id": "10",
+    "nom": "Oranger",
+    "nomScientifique": "Citrus sinensis",
+    "categorie": "Arbre fruitier",
+    "exposition": "Plein soleil",
+    "quantite": 2,
+    "prix": 200,
+    "image": ""
+  }
+]

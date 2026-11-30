@@ -1,13 +1,257 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>floradesk</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FloraDesk</title>
+</head>
+<body>
+  <header class="border-b border-[#e3ebe0] bg-white/95 backdrop-blur-md">
+    <div class="mx-auto flex h-[4.25rem] w-full max-w-[1200px] items-center justify-between gap-4 px-4 sm:h-[4.5rem] sm:px-6 lg:h-20 lg:px-10">
+      <div class="flex h-[3.3rem] w-[8.75rem] shrink-0 items-center overflow-hidden sm:h-[3.8rem] sm:w-[10rem] lg:h-[4.15rem] lg:w-[11rem]">
+        <img
+          src="/logo.jpg"
+          alt="FloraDesk"
+          class="h-full w-full -translate-x-[9.7%] object-cover object-center"
+        />
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button
+          type="button"
+          aria-label="Notifications"
+          class="group relative flex h-11 w-11 items-center justify-center rounded-full text-[#617366] transition duration-200 hover:bg-[#eef6e9] hover:text-[#2f6425] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f7d2c] focus-visible:ring-offset-2 active:scale-95"
+        >
+          <i class="fa-solid fa-bell text-lg sm:text-xl" aria-hidden="true"></i>
+          <span
+            class="absolute right-[0.6rem] top-[0.55rem] h-2 w-2 rounded-full bg-[#dc5a5a] ring-2 ring-white"
+            aria-hidden="true"
+          ></span>
+        </button>
+        <button
+          type="button"
+          aria-label="Profile"
+          class="flex h-11 w-11 items-center justify-center rounded-full text-[#617366] transition duration-200 hover:bg-[#eef6e9] hover:text-[#2f6425] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f7d2c] focus-visible:ring-offset-2 active:scale-95"
+        >
+          <i class="fa-solid fa-circle-user text-lg sm:text-xl" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section
+    class="kps mx-auto mt-8 grid w-full max-w-[1200px] grid-cols-1 gap-3.5 px-4 sm:mt-10 sm:gap-4 sm:px-6 md:grid-cols-3 lg:mt-12 lg:gap-6 lg:px-10"
+    aria-label="Indicateurs clés du stock"
+  >
+    <div
+      id="referance"
+      class="group relative overflow-hidden rounded-2xl border border-[#e3ebe0] bg-white p-5 shadow-[0_1px_2px_rgba(20,45,28,0.04),0_14px_34px_-24px_rgba(20,45,28,0.25)] transition duration-300 ease-out hover:-translate-y-1 hover:border-[#cfe1c8] hover:bg-[#fdfefc] hover:shadow-[0_20px_40px_-26px_rgba(47,100,37,0.32)] motion-reduce:transform-none motion-reduce:transition-none lg:p-6"
+    >
+      <div class="flex items-center justify-between gap-3">
+        <p class="text-[0.6875rem] font-semibold uppercase leading-5 tracking-[0.12em] text-[#5f7164] lg:text-xs">
+          Références
+        </p>
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#e2eedd] bg-[#f3f9ef] text-[#3f7d2c] transition-colors duration-300 group-hover:bg-[#e9f4e3] lg:h-12 lg:w-12">
+          <i class="fa-solid fa-seedling text-[1.05rem] lg:text-xl" aria-hidden="true"></i>
+        </span>
+      </div>
+      <h2
+        id="references-value"
+        class="mt-4 text-[1.9rem] font-semibold leading-none tracking-[-0.04em] text-[#14271a] tabular-nums sm:mt-5 sm:text-[2.1rem] lg:mt-6 lg:text-[2.5rem]"
+      >
+        0
+      </h2>
+    </div>
+
+    <div
+      id="quantite"
+      class="group relative overflow-hidden rounded-2xl border border-[#e3ebe0] bg-white p-5 shadow-[0_1px_2px_rgba(20,45,28,0.04),0_14px_34px_-24px_rgba(20,45,28,0.25)] transition duration-300 ease-out hover:-translate-y-1 hover:border-[#cfe1c8] hover:bg-[#fdfefc] hover:shadow-[0_20px_40px_-26px_rgba(47,100,37,0.32)] motion-reduce:transform-none motion-reduce:transition-none lg:p-6"
+    >
+      <div class="flex items-center justify-between gap-3">
+        <p class="text-[0.6875rem] font-semibold uppercase leading-5 tracking-[0.12em] text-[#5f7164] lg:text-xs">
+          Quantité totale
+        </p>
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#e2eedd] bg-[#f3f9ef] text-[#3f7d2c] transition-colors duration-300 group-hover:bg-[#e9f4e3] lg:h-12 lg:w-12">
+          <i class="fa-solid fa-boxes-stacked text-[1.05rem] lg:text-xl" aria-hidden="true"></i>
+        </span>
+      </div>
+      <h2
+        id="quantity-value"
+        class="mt-4 text-[1.9rem] font-semibold leading-none tracking-[-0.04em] text-[#14271a] tabular-nums sm:mt-5 sm:text-[2.1rem] lg:mt-6 lg:text-[2.5rem]"
+      >
+        0
+      </h2>
+    </div>
+
+    <div
+      id="stock"
+      class="group relative overflow-hidden rounded-2xl border border-[#e3ebe0] bg-white p-5 shadow-[0_1px_2px_rgba(20,45,28,0.04),0_14px_34px_-24px_rgba(20,45,28,0.25)] transition duration-300 ease-out hover:-translate-y-1 hover:border-[#cfe1c8] hover:bg-[#fdfefc] hover:shadow-[0_20px_40px_-26px_rgba(47,100,37,0.32)] motion-reduce:transform-none motion-reduce:transition-none lg:p-6"
+    >
+      <div class="flex items-center justify-between gap-3">
+        <p class="text-[0.6875rem] font-semibold uppercase leading-5 tracking-[0.12em] text-[#5f7164] lg:text-xs">
+          Valeur du stock
+        </p>
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#e2eedd] bg-[#f3f9ef] text-[#3f7d2c] transition-colors duration-300 group-hover:bg-[#e9f4e3] lg:h-12 lg:w-12">
+          <i class="fa-solid fa-sack-dollar text-[1.05rem] lg:text-xl" aria-hidden="true"></i>
+        </span>
+      </div>
+      <h2
+        id="stock-value"
+        class="mt-4 text-[1.9rem] font-semibold leading-none tracking-[-0.04em] text-[#14271a] tabular-nums sm:mt-5 sm:text-[2.1rem] lg:mt-6 lg:text-[2.5rem]"
+      >
+        0 DH
+      </h2>
+    </div>
+  </section>
+
+<section class="px-6 md:px-10 py-6">
+
+  <div class="bg-white rounded-2xl border border-green-100 p-6 shadow-sm">
+
+    <div class="flex items-center justify-between flex-wrap gap-4 mb-6">
+      <div>
+        <h2 class="text-xl font-bold text-gray-800">Météo agricole</h2>
+        <p class="text-sm text-gray-500 mt-1">
+          Consultez la météo de votre ville
+        </p>
+      </div>
+
+      <div class="flex gap-2">
+        <input
+          type="text"
+          id="city-input"
+          placeholder="Entrez une ville..."
+          aria-label="Nom de la ville"
+          class="border border-gray-200 rounded-lg px-4 py-2 outline-none focus:border-green-500"
+        />
+
+        <button
+          id="search-city"
+          aria-label="Rechercher la météo"
+          class="bg-green-700 text-white px-4 py-2 rounded-lg hover:bg-green-800 transition"
+        >
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+      <div class="bg-green-50 rounded-xl p-5">
+        <i class="fa-solid fa-temperature-half text-green-700 text-2xl"></i>
+        <p class="text-gray-500 text-sm mt-3">Température</p>
+        <h3 id="temperature" class="text-2xl font-bold text-gray-800 mt-1">-- °C</h3>
+      </div>
+
+      <div class="bg-green-50 rounded-xl p-5">
+        <i class="fa-solid fa-wind text-green-700 text-2xl"></i>
+        <p class="text-gray-500 text-sm mt-3">Vitesse du vent</p>
+        <h3 id="wind" class="text-2xl font-bold text-gray-800 mt-1">-- km/h</h3>
+      </div>
+
+      <div class="bg-green-50 rounded-xl p-5">
+        <i class="fa-solid fa-cloud-rain text-green-700 text-2xl"></i>
+        <p class="text-gray-500 text-sm mt-3">Précipitations</p>
+        <h3 id="precipitation" class="text-2xl font-bold text-gray-800 mt-1">-- mm</h3>
+      </div>
+
+    </div>
+
+    <div class="bg-yellow-50 rounded-xl p-4 mt-5 flex items-start gap-3">
+      <i class="fa-solid fa-lightbulb text-yellow-600 text-xl mt-1"></i>
+      <div>
+        <h3 class="font-semibold text-gray-800">Conseil d'arrosage</h3>
+        <p id="weather-advice" class="text-sm text-gray-600 mt-1">
+          Sélectionnez une ville pour obtenir un conseil.
+        </p>
+      </div>
+    </div>
+
+    <p id="weather-loading" class="hidden text-green-700 text-sm mt-4" role="status">
+      Chargement de la météo...
+    </p>
+
+    <p id="weather-error" class="text-red-600 text-sm mt-4" role="alert"></p>
+
+  </div>
+
+</section>
+
+<section class="mx-6 mb-10 rounded-2xl border border-[#e3ebe0] bg-white p-6 shadow-[0_1px_2px_rgba(20,45,28,0.04),0_18px_40px_-30px_rgba(20,45,28,0.22)] md:mx-10">
+
+  <div class="mb-6">
+    <h2 class="text-xl font-bold tracking-[-0.01em] text-[#14271a]">
+      Inventaire des plantes
+    </h2>
+    <p class="mt-1 text-sm text-[#5f7164]">
+      Gérez et suivez vos plantes
+    </p>
+  </div>
+
+  <div class="mb-6 rounded-xl border border-[#e3ebe0] bg-[#f7faf5] p-3">
+    <div class="grid grid-cols-1 gap-2.5 md:grid-cols-12 lg:flex lg:items-center lg:gap-3">
+
+      <div class="relative w-full md:col-span-12 lg:min-w-0 lg:flex-1">
+        <i class="fa-solid fa-magnifying-glass pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-[#7a8c7d]" aria-hidden="true"></i>
+        <input
+          type="text"
+          id="search-plant"
+          placeholder="Rechercher une plante..."
+          aria-label="Rechercher une plante"
+          class="h-11 w-full rounded-lg border border-[#dfe8dc] bg-white pl-10 pr-3 text-sm text-[#14271a] shadow-[0_1px_2px_rgba(20,45,28,0.03)] outline-none transition placeholder:text-[#647668] hover:border-[#cfe1c8] focus:border-[#3f7d2c] focus:ring-2 focus:ring-[#3f7d2c]/20"
+        />
+      </div>
+
+      <select
+        id="filter-category"
+        aria-label="Filtrer par catégorie"
+        class="h-11 w-full cursor-pointer rounded-lg border border-[#dfe8dc] bg-white px-3 pr-9 text-sm font-medium text-[#33463a] shadow-[0_1px_2px_rgba(20,45,28,0.03)] outline-none transition hover:border-[#cfe1c8] focus:border-[#3f7d2c] focus:ring-2 focus:ring-[#3f7d2c]/20 md:col-span-5 lg:w-[200px]"
+      >
+        <option value="">Toutes les catégories</option>
+        <option value="Intérieur">Intérieur</option>
+        <option value="Aromatique">Aromatique</option>
+        <option value="Arbre fruitier">Arbre fruitier</option>
+        <option value="Succulente">Succulente</option>
+      </select>
+
+      <select
+        id="sort-plants"
+        aria-label="Trier les plantes"
+        class="h-11 w-full cursor-pointer rounded-lg border border-[#dfe8dc] bg-white px-3 pr-9 text-sm font-medium text-[#33463a] shadow-[0_1px_2px_rgba(20,45,28,0.03)] outline-none transition hover:border-[#cfe1c8] focus:border-[#3f7d2c] focus:ring-2 focus:ring-[#3f7d2c]/20 md:col-span-3 lg:w-[170px]"
+      >
+        <option value="">Trier par</option>
+        <option value="name-asc">Nom A-Z</option>
+        <option value="name-desc">Nom Z-A</option>
+        <option value="price-asc">Prix croissant</option>
+        <option value="price-desc">Prix décroissant</option>
+        <option value="quantity">Quantité</option>
+      </select>
+
+      <button
+        id="add-plant"
+        class="inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#2f6425] px-5 text-sm font-semibold text-white shadow-[0_4px_12px_-8px_rgba(47,100,37,0.45)] transition duration-200 hover:bg-[#275620] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f7d2c] focus-visible:ring-offset-2 active:scale-[0.99] md:col-span-4 lg:ml-auto lg:w-auto"
+      >
+        <i class="fa-solid fa-plus text-sm" aria-hidden="true"></i>
+        Ajouter une plante
+      </button>
+
+    </div>
+  </div>
+
+  <div
+    id="plants-container"
+    class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6 xl:grid-cols-4"
+    aria-live="polite"
+  >
+  </div>
+
+  <p id="plants-empty" class="hidden rounded-xl border border-dashed border-[#d8e4d3] bg-[#f8fbf6] px-6 py-12 text-center text-sm font-medium text-[#5f7164]">
+    Aucune plante trouvée.
+  </p>
+
+</section>
+
+
+<script type="module" src="/src/main.js"></script>
+</body>
 </html>
