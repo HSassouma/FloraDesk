@@ -1,27 +1,61 @@
 import '@fortawesome/fontawesome-free/css/all.min.css'
 import './style.css'
 
-import './style.css'
-import { displayPlants,afficherForm } from './function.js'
+import {
+  displayPlants,afficherForm,fermerForm,ajouterPlant
+} from './function.js'
 
 let plants = []
 
 async function getPlants() {
   try {
-    const response = await fetch('/plants.json')
+    const savedPlants = localStorage.getItem('floraDeskPlants')
 
-    if (!response.ok) {
-      throw new Error('Erreur lors du chargement des plantes')
+    if (savedPlants !== null) {
+      plants = JSON.parse(savedPlants)
+    } else {
+      const response = await fetch('/plants.json')
+
+      if (!response.ok) {
+        throw new Error('Erreur lors du chargement des plantes')
+      }
+
+      const data = await response.json()
+      plants = data.plants
     }
 
-    const data = await response.json()
-
-    plants = data.plants
-
     displayPlants(plants)
+    updateKPI()
   } catch (error) {
     console.error(error)
   }
 }
-getPlants()
 
+function updateKPI() {
+  const references = plants.length
+
+  const quantity = plants.reduce((total, plant) => {
+    return total + plant.quantity
+  }, 0)
+
+  const stock = plants.reduce((total, plant) => {
+    return total + plant.quantity * plant.price
+  }, 0)
+
+  document.querySelector('#references-value').textContent = references
+  document.querySelector('#quantity-value').textContent = quantity
+  document.querySelector('#stock-value').textContent = `${stock.toFixed(2)} DH`
+}
+
+document.querySelector('#add-plant').addEventListener('click', afficherForm)
+
+document.querySelector('#close-form').addEventListener('click', fermerForm)
+
+document.querySelector('#cancel-form').addEventListener('click', fermerForm)
+
+document.querySelector('#plant-form').addEventListener('submit', (event) => {
+  event.preventDefault()
+  ajouterPlant(plants)
+})
+
+getPlants()
