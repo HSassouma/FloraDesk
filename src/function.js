@@ -86,9 +86,9 @@ actions.className = 'flex gap-3 mt-5'
 const editButton = document.createElement('button')
 editButton.textContent = 'Modifier'
 editButton.className = 'flex-1 rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700 transition'
-
+editButton.dataset.id = plant.id
 editButton.addEventListener('click', () => {
-  console.log('Modifier la plante :', plant.id)
+  afficherForm()
 })
 
 actions.appendChild(editButton)
@@ -361,4 +361,20 @@ export async function ajouterPlant(plants) {
   fermerForm()
 
   return true
+}
+export function modifyPlant(plants, id, updatedPlant) {
+  const index = plants.findIndex(plant => plant.id === id)
+
+  if (index === -1) {
+    return
+  }
+
+  plants[index] = {
+    ...updatedPlant,
+    id: plants[index].id
+  }
+
+  localStorage.setItem('floraDeskPlants', JSON.stringify(plants))
+
+  displayPlants(plants)
 }
