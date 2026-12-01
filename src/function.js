@@ -129,3 +129,38 @@ export function validerFormulaire() {
 
   return valide
 }
+
+export function ajouterPlant(plants) {
+  if (!validerFormulaire()) {
+    return
+  }
+
+  const newPlant = {
+    id: crypto.randomUUID(),
+    name: document.querySelector('#plant-name').value.trim(),
+    scientificName: document.querySelector('#plant-scientific-name').value.trim(),
+    category: document.querySelector('#plant-category').value.trim(),
+    exposition: document.querySelector('#plant-exposition').value.trim(),
+    watering: document.querySelector('#plant-watering').value.trim(),
+    quantity: Number(document.querySelector('#plant-quantity').value),
+    price: Number(document.querySelector('#plant-price').value),
+    image: document.querySelector('#plant-image').value.trim()
+  }
+
+  plants.push(newPlant)
+
+  localStorage.setItem('floraDeskPlants', JSON.stringify(plants))
+
+  displayPlants(plants)
+
+  const references = plants.length
+  const quantity = plants.reduce((total, plant) => total + plant.quantity, 0)
+  const stock = plants.reduce((total, plant) => total + plant.quantity * plant.price, 0)
+
+  document.querySelector('#references-value').textContent = references
+  document.querySelector('#quantity-value').textContent = quantity
+  document.querySelector('#stock-value').textContent = `${stock.toFixed(2)} DH`
+
+  fermerForm()
+}
+
