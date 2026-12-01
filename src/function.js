@@ -80,7 +80,20 @@ export function createCard(plant) {
     badge.textContent = 'Stock critique'
     content.appendChild(badge)
   }
+const actions = document.createElement('div')
+actions.className = 'flex gap-3 mt-5'
 
+const editButton = document.createElement('button')
+editButton.textContent = 'Modifier'
+editButton.className = 'flex-1 rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700 transition'
+
+editButton.addEventListener('click', () => {
+  console.log('Modifier la plante :', plant.id)
+})
+
+actions.appendChild(editButton)
+
+content.appendChild(actions)
   card.append(media, content)
 
   return card
