@@ -1,4 +1,10 @@
 
+import {
+  validerNom,
+  validerPrix,
+  validerQuantite,
+  validerImage
+} from './validation.js'
 export function createCard(plant) {
   const card = document.createElement('article')
   card.className = 'bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-md transition'
@@ -85,4 +91,41 @@ export function fermerForm() {
 
   formContainer.classList.add('hidden')
   form.reset()
+}
+
+export function validerFormulaire() {
+  const name = document.querySelector('#plant-name').value
+  const scientificName = document.querySelector('#plant-scientific-name').value
+  const category = document.querySelector('#plant-category').value
+  const exposition = document.querySelector('#plant-exposition').value
+  const watering = document.querySelector('#plant-watering').value
+  const quantity = document.querySelector('#plant-quantity').value
+  const price = document.querySelector('#plant-price').value
+  const image = document.querySelector('#plant-image').value
+
+  const errors = {
+    name: !validerNom(name) ? 'Nom invalide (2 à 50 caractères).' : '',
+    scientificName: scientificName.trim() === '' ? 'Le nom scientifique est obligatoire.' : '',
+    category: category.trim() === '' ? 'La catégorie est obligatoire.' : '',
+    exposition: exposition.trim() === '' ? "L'exposition est obligatoire." : '',
+    watering: watering.trim() === '' ? "L'arrosage est obligatoire." : '',
+    quantity: !validerQuantite(quantity) ? 'La quantité doit être un entier positif ou zéro.' : '',
+    price: !validerPrix(price) ? 'Le prix doit être supérieur à zéro.' : '',
+    image: !validerImage(image) ? "L'URL de l'image est invalide." : ''
+  }
+
+  let valide = true
+
+  for (const champ in errors) {
+    const error = document.querySelector(`#${champ}-error`)
+
+    error.textContent = errors[champ]
+    error.classList.toggle('hidden', errors[champ] === '')
+
+    if (errors[champ] !== '') {
+      valide = false
+    }
+  }
+
+  return valide
 }
