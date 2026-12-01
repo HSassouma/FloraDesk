@@ -74,3 +74,15 @@ export function displayPlants(plants) {
     container.appendChild(card)
   })
 }
+export function afficherForm() {
+  const formContainer = document.querySelector('#plant-form-container')
+  formContainer.classList.remove('hidden')
+}
+
+export function fermerForm() {
+  const formContainer = document.querySelector('#plant-form-container')
+  const form = document.querySelector('#plant-form')
+
+  formContainer.classList.add('hidden')
+  form.reset()
+}
