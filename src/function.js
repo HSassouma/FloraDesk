@@ -105,13 +105,8 @@ editButton.addEventListener('click', () => {
 })
 const deleteButton = document.createElement('button')
 deleteButton.textContent = 'Supprimer'
-deleteButton.className = 'flex-1 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 transition'
+deleteButton.className = 'delete-plant flex-1 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 transition'
 deleteButton.dataset.id = plant.id
-
-deleteButton.addEventListener('click', () => {
-  deletePlant(deleteButton.dataset.id)
-})
-
 actions.append(editButton,deleteButton)
 
 content.appendChild(actions)

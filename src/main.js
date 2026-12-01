@@ -8,6 +8,7 @@ import {
   ajouterPlant,
   modifierPlant,
   initialiserFormulaire,
+  deletePlant
 } from "./function.js";
 
 let plants = [];
@@ -80,5 +81,9 @@ document
 
     await ajouterPlant(plants);
   });
-
+document.addEventListener("click", (event) => {
+  if (event.target.matches(".delete-plant")) {
+    deletePlant(plants, event.target.dataset.id);
+  }
+});
 getPlants();
