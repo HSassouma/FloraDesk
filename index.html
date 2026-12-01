@@ -294,6 +294,37 @@
       >
         Aucune plante trouvée.
       </p>
+
+      <div
+        id="plants-pagination"
+        class="mt-6 hidden flex-wrap items-center justify-center gap-3"
+      >
+        <button
+          id="prev-page"
+          type="button"
+          class="inline-flex h-10 items-center gap-2 rounded-lg border border-[#dfe8dc] bg-white px-4 text-sm font-semibold text-[#33463a] shadow-[0_1px_2px_rgba(20,45,28,0.03)] transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f7d2c] focus-visible:ring-offset-2 enabled:hover:border-[#cfe1c8] enabled:hover:bg-[#f3f9ef] enabled:hover:text-[#2f6425] disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          <i class="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i>
+          Précédent
+        </button>
+
+        <span
+          id="page-info"
+          class="min-w-[7rem] text-center text-sm font-medium text-[#33463a] tabular-nums"
+          aria-live="polite"
+        >
+          Page 1 / 1
+        </span>
+
+        <button
+          id="next-page"
+          type="button"
+          class="inline-flex h-10 items-center gap-2 rounded-lg border border-[#dfe8dc] bg-white px-4 text-sm font-semibold text-[#33463a] shadow-[0_1px_2px_rgba(20,45,28,0.03)] transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3f7d2c] focus-visible:ring-offset-2 enabled:hover:border-[#cfe1c8] enabled:hover:bg-[#f3f9ef] enabled:hover:text-[#2f6425] disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          Suivant
+          <i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i>
+        </button>
+      </div>
     </section>
 
    <section class="formulaire">

@@ -115,23 +115,69 @@ content.appendChild(actions)
   return card
 }
 
+const PLANTES_PAR_PAGE = 10
+
+let plantesAffichees = []
+let pageActuelle = 1
+
+function totalPages() {
+  return Math.ceil(plantesAffichees.length / PLANTES_PAR_PAGE)
+}
+
 export function displayPlants(plants) {
   const container = document.querySelector('#plants-container')
   const emptyMessage = document.querySelector('#plants-empty')
 
-  container.innerHTML = ''
+  plantesAffichees = plants
 
-  if (plants.length === 0) {
-    emptyMessage.classList.remove('hidden')
-    return
+  const pages = totalPages()
+
+  if (pageActuelle > pages) {
+    pageActuelle = Math.max(pages, 1)
   }
 
-  emptyMessage.classList.add('hidden')
+  container.innerHTML = ''
+  emptyMessage.classList.toggle('hidden', plants.length > 0)
 
-  plants.forEach(plant => {
+  const debut = (pageActuelle - 1) * PLANTES_PAR_PAGE
+  const plantesDeLaPage = plants.slice(debut, debut + PLANTES_PAR_PAGE)
+
+  plantesDeLaPage.forEach(plant => {
     const card = createCard(plant)
     container.appendChild(card)
   })
+
+  majPagination(pages)
+}
+
+function majPagination(pages) {
+  const pagination = document.querySelector('#plants-pagination')
+  const precedent = document.querySelector('#prev-page')
+  const suivant = document.querySelector('#next-page')
+  const info = document.querySelector('#page-info')
+
+  info.textContent = `Page ${pageActuelle} / ${Math.max(pages, 1)}`
+
+  if (pages <= 1) {
+    pagination.classList.add('hidden')
+    return
+  }
+
+  pagination.classList.remove('hidden')
+  precedent.disabled = pageActuelle === 1
+  suivant.disabled = pageActuelle === pages
+}
+
+export function changerPage(delta) {
+  const pages = totalPages()
+
+  pageActuelle = Math.min(Math.max(pageActuelle + delta, 1), pages)
+
+  displayPlants(plantesAffichees)
+}
+
+export function reinitialiserPagination() {
+  pageActuelle = 1
 }
 
 function champParNom(nom) {
@@ -390,6 +436,9 @@ export async function ajouterPlant(plants) {
   }
 
   plants.push(newPlant)
+
+  // Afficher la page qui contient la nouvelle plante
+  pageActuelle = Math.ceil(plants.length / PLANTES_PAR_PAGE)
 
   displayPlants(plants)
 

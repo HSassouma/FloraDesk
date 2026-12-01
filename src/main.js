@@ -8,7 +8,8 @@ import {
   ajouterPlant,
   modifierPlant,
   initialiserFormulaire,
-  deletePlant
+  deletePlant,
+  changerPage
 } from "./function.js";
 
 let plants = [];
@@ -86,4 +87,12 @@ document.addEventListener("click", (event) => {
     deletePlant(plants, event.target.dataset.id);
   }
 });
+document.querySelector("#prev-page").addEventListener("click", () => {
+  changerPage(-1);
+});
+
+document.querySelector("#next-page").addEventListener("click", () => {
+  changerPage(1);
+});
+
 getPlants();
