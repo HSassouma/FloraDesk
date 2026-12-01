@@ -1,63 +1,84 @@
-import '@fortawesome/fontawesome-free/css/all.min.css'
-import './style.css'
+import "@fortawesome/fontawesome-free/css/all.min.css";
+import "./style.css";
 
 import {
-  displayPlants, afficherForm, fermerForm, ajouterPlant, initialiserFormulaire
-} from './function.js'
+  displayPlants,
+  afficherForm,
+  fermerForm,
+  ajouterPlant,
+  modifierPlant,
+  initialiserFormulaire,
+} from "./function.js";
 
-let plants = []
+let plants = [];
 
 async function getPlants() {
   try {
-    const savedPlants = localStorage.getItem('floraDeskPlants')
+    const savedPlants = localStorage.getItem("floraDeskPlants");
 
     if (savedPlants !== null) {
-      plants = JSON.parse(savedPlants)
+      plants = JSON.parse(savedPlants);
     } else {
-      const response = await fetch('/plants.json')
+      const response = await fetch("/plants.json");
 
       if (!response.ok) {
-        throw new Error('Erreur lors du chargement des plantes')
+        throw new Error("Erreur lors du chargement des plantes");
       }
 
-      const data = await response.json()
-      plants = data.plants
+      const data = await response.json();
+      plants = data.plants;
     }
 
-    displayPlants(plants)
-    updateKPI()
+    displayPlants(plants);
+    updateKPI();
   } catch (error) {
-    console.error(error)
+    console.error(error);
   }
 }
 
 function updateKPI() {
-  const references = plants.length
+  const references = plants.length;
 
   const quantity = plants.reduce((total, plant) => {
-    return total + plant.quantity
-  }, 0)
+    return total + plant.quantity;
+  }, 0);
 
   const stock = plants.reduce((total, plant) => {
-    return total + plant.quantity * plant.price
-  }, 0)
+    return total + plant.quantity * plant.price;
+  }, 0);
 
-  document.querySelector('#references-value').textContent = references
-  document.querySelector('#quantity-value').textContent = quantity
-  document.querySelector('#stock-value').textContent = `${stock.toFixed(2)} DH`
+  document.querySelector("#references-value").textContent = references;
+  document.querySelector("#quantity-value").textContent = quantity;
+  document.querySelector("#stock-value").textContent = `${stock.toFixed(2)} DH`;
 }
 
-document.querySelector('#add-plant').addEventListener('click', afficherForm)
+document.querySelector("#add-plant").addEventListener("click", afficherForm);
 
-document.querySelector('#close-form').addEventListener('click', fermerForm)
+document.querySelector("#close-form").addEventListener("click", fermerForm);
 
-document.querySelector('#cancel-form').addEventListener('click', fermerForm)
+document.querySelector("#cancel-form").addEventListener("click", fermerForm);
 
-initialiserFormulaire()
+initialiserFormulaire();
 
-document.querySelector('#plant-form').addEventListener('submit', async (event) => {
-  event.preventDefault()
-  await ajouterPlant(plants)
-})
+document
+  .querySelector("#plant-form")
+  .addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-getPlants()
+    const form = event.currentTarget;
+    const id = form.dataset.editId;
+
+    if (id) {
+      const modifiee = await modifierPlant(plants, id);
+
+      if (modifiee) {
+        updateKPI();
+      }
+
+      return;
+    }
+
+    await ajouterPlant(plants);
+  });
+
+getPlants();

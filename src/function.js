@@ -19,6 +19,19 @@ const CHAMPS = {
   image: '#plant-image'
 }
 
+function appliquerModeFormulaire(modification) {
+  const titre = document.querySelector('#plant-form-title')
+  const bouton = document.querySelector('#plant-form-submit')
+
+  if (titre) {
+    titre.textContent = modification ? 'Modifier une plante' : 'Ajouter une plante'
+  }
+
+  if (bouton) {
+    bouton.textContent = modification ? 'Modifier' : 'Ajouter'
+  }
+}
+
 function creerPlaceholderImage(message) {
   const placeholder = document.createElement('div')
   placeholder.className = 'w-full h-48 bg-green-50 flex items-center justify-center text-sm text-gray-500'
@@ -88,7 +101,7 @@ editButton.textContent = 'Modifier'
 editButton.className = 'flex-1 rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700 transition'
 editButton.dataset.id = plant.id
 editButton.addEventListener('click', () => {
-  afficherForm()
+  afficherModification(editButton.dataset.id, plant)
 })
 
 actions.appendChild(editButton)
@@ -267,7 +280,32 @@ export function initialiserFormulaire() {
 
 export function afficherForm() {
   const formContainer = document.querySelector('#plant-form-container')
+  const form = document.querySelector('#plant-form')
+
+  delete form.dataset.editId
+  appliquerModeFormulaire(false)
   formContainer.classList.remove('hidden')
+}
+
+export function afficherModification(id, plant) {
+  const form = document.querySelector('#plant-form')
+
+  form.reset()
+  reinitialiserErreurs()
+  masquerApercu()
+
+  form.dataset.editId = id
+
+  Object.entries(CHAMPS).forEach(([nom, selecteur]) => {
+    if (nom === 'image') {
+      return
+    }
+
+    document.querySelector(selecteur).value = plant[nom] ?? ''
+  })
+
+  appliquerModeFormulaire(true)
+  document.querySelector('#plant-form-container').classList.remove('hidden')
 }
 
 export function fermerForm() {
@@ -275,6 +313,8 @@ export function fermerForm() {
   const form = document.querySelector('#plant-form')
 
   formContainer.classList.add('hidden')
+  delete form.dataset.editId
+  appliquerModeFormulaire(false)
   form.reset()
   reinitialiserErreurs()
   masquerApercu()
@@ -362,19 +402,64 @@ export async function ajouterPlant(plants) {
 
   return true
 }
-export function modifyPlant(plants, id, updatedPlant) {
+export async function modifierPlant(plants, id) {
+  if (!validerFormulaire()) {
+    return false
+  }
+
+  afficherErreurFormulaire('')
+
   const index = plants.findIndex(plant => plant.id === id)
 
   if (index === -1) {
-    return
+    afficherErreurFormulaire('Plante introuvable.')
+    return false
   }
 
-  plants[index] = {
-    ...updatedPlant,
-    id: plants[index].id
+  const fichierImage = document.querySelector('#plant-image').files[0] ?? null
+  let image = plants[index].image ?? ''
+
+  if (fichierImage) {
+    try {
+      image = await lireImage(fichierImage)
+    } catch (error) {
+      console.error(error)
+      afficherErreurChamp('image', "Impossible de lire l'image sélectionnée.")
+      return false
+    }
   }
 
-  localStorage.setItem('floraDeskPlants', JSON.stringify(plants))
+  const planteModifiee = {
+    id: plants[index].id,
+    name: document.querySelector('#plant-name').value.trim(),
+    scientificName: document.querySelector('#plant-scientific-name').value.trim(),
+    category: document.querySelector('#plant-category').value.trim(),
+    exposition: document.querySelector('#plant-exposition').value.trim(),
+    watering: document.querySelector('#plant-watering').value.trim(),
+    quantity: Number(document.querySelector('#plant-quantity').value),
+    price: Number(document.querySelector('#plant-price').value),
+    image
+  }
+
+  const plantesSuivantes = [...plants]
+  plantesSuivantes[index] = planteModifiee
+
+  try {
+    localStorage.setItem('floraDeskPlants', JSON.stringify(plantesSuivantes))
+  } catch (error) {
+    console.error(error)
+    afficherErreurFormulaire(
+      fichierImage
+        ? "Impossible d'enregistrer la plante : le stockage du navigateur est plein. Essayez une image plus légère."
+        : "Impossible d'enregistrer la plante dans le navigateur."
+    )
+    return false
+  }
+
+  plants[index] = planteModifiee
 
   displayPlants(plants)
+  fermerForm()
+
+  return true
 }
