@@ -1,25 +1,49 @@
 
 import {
   validerNom,
+  validerTexteObligatoire,
   validerPrix,
   validerQuantite,
+  validerFormatImage,
   validerImage
 } from './validation.js'
+
+const CHAMPS = {
+  name: '#plant-name',
+  scientificName: '#plant-scientific-name',
+  category: '#plant-category',
+  exposition: '#plant-exposition',
+  watering: '#plant-watering',
+  quantity: '#plant-quantity',
+  price: '#plant-price',
+  image: '#plant-image'
+}
+
+function creerPlaceholderImage(message) {
+  const placeholder = document.createElement('div')
+  placeholder.className = 'w-full h-48 bg-green-50 flex items-center justify-center text-sm text-gray-500'
+  placeholder.textContent = message
+  return placeholder
+}
+
 export function createCard(plant) {
   const card = document.createElement('article')
   card.className = 'bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-md transition'
 
-  const image = document.createElement('img')
-  image.src = plant.image
-  image.alt = `Photo de ${plant.name}`
-  image.className = 'w-full h-48 object-cover'
+  let media
 
-  image.addEventListener('error', () => {
-    const fallback = document.createElement('div')
-    fallback.className = 'w-full h-48 bg-green-50 flex items-center justify-center text-sm text-gray-500'
-    fallback.textContent = 'Photo indisponible'
-    image.replaceWith(fallback)
-  })
+  if (plant.image) {
+    media = document.createElement('img')
+    media.src = plant.image
+    media.alt = `Photo de ${plant.name}`
+    media.className = 'w-full h-48 object-cover'
+
+    media.addEventListener('error', () => {
+      media.replaceWith(creerPlaceholderImage('Photo indisponible'))
+    })
+  } else {
+    media = creerPlaceholderImage('Aucune photo')
+  }
 
   const content = document.createElement('div')
   content.className = 'p-5'
@@ -57,7 +81,7 @@ export function createCard(plant) {
     content.appendChild(badge)
   }
 
-  card.append(image, content)
+  card.append(media, content)
 
   return card
 }
@@ -80,6 +104,154 @@ export function displayPlants(plants) {
     container.appendChild(card)
   })
 }
+
+function champParNom(nom) {
+  return document.querySelector(CHAMPS[nom])
+}
+
+function afficherErreurChamp(nom, message) {
+  const error = document.querySelector(`#${nom}-error`)
+  const champ = champParNom(nom)
+
+  if (!error || !champ) {
+    return
+  }
+
+  error.textContent = message
+  error.classList.toggle('hidden', message === '')
+  champ.setAttribute('aria-invalid', message === '' ? 'false' : 'true')
+}
+
+function afficherErreurFormulaire(message) {
+  const error = document.querySelector('#form-error')
+
+  if (!error) {
+    return
+  }
+
+  error.textContent = message
+  error.classList.toggle('hidden', message === '')
+}
+
+function messageErreurImage(file) {
+  if (!file || validerImage(file)) {
+    return ''
+  }
+
+  if (!validerFormatImage(file)) {
+    return 'Format invalide. Choisissez une image JPEG, PNG ou WebP.'
+  }
+
+  return "L'image ne doit pas dépasser 5 Mo."
+}
+
+function construireErreurs() {
+  const fichierImage = document.querySelector('#plant-image').files[0] ?? null
+
+  return {
+    name: validerNom(document.querySelector('#plant-name').value)
+      ? ''
+      : 'Nom invalide (2 à 50 caractères, lettres, espaces, apostrophes ou tirets).',
+    scientificName: validerTexteObligatoire(document.querySelector('#plant-scientific-name').value)
+      ? ''
+      : 'Le nom scientifique est obligatoire.',
+    category: validerTexteObligatoire(document.querySelector('#plant-category').value)
+      ? ''
+      : 'La catégorie est obligatoire.',
+    exposition: validerTexteObligatoire(document.querySelector('#plant-exposition').value)
+      ? ''
+      : "L'exposition est obligatoire.",
+    watering: validerTexteObligatoire(document.querySelector('#plant-watering').value)
+      ? ''
+      : "L'arrosage est obligatoire.",
+    quantity: validerQuantite(document.querySelector('#plant-quantity').value)
+      ? ''
+      : 'La quantité doit être un nombre entier positif ou zéro.',
+    price: validerPrix(document.querySelector('#plant-price').value)
+      ? ''
+      : 'Le prix doit être un nombre supérieur à zéro.',
+    image: messageErreurImage(fichierImage)
+  }
+}
+
+function reinitialiserErreurs() {
+  Object.keys(CHAMPS).forEach(nom => {
+    afficherErreurChamp(nom, '')
+  })
+
+  afficherErreurFormulaire('')
+}
+
+function masquerApercu() {
+  const conteneur = document.querySelector('#image-preview-container')
+  const apercu = document.querySelector('#image-preview')
+
+  conteneur.classList.add('hidden')
+  apercu.removeAttribute('src')
+}
+
+function lireImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+
+    reader.onload = () => resolve(reader.result)
+    reader.onerror = () => reject(reader.error ?? new Error("Lecture de l'image impossible"))
+    reader.readAsDataURL(file)
+  })
+}
+
+async function previsualiserImage() {
+  const input = document.querySelector('#plant-image')
+  const fichier = input.files[0] ?? null
+  const erreur = messageErreurImage(fichier)
+
+  masquerApercu()
+  afficherErreurChamp('image', erreur)
+
+  if (!fichier || erreur !== '') {
+    return
+  }
+
+  try {
+    const image = await lireImage(fichier)
+
+    if (input.files[0] !== fichier) {
+      return
+    }
+
+    document.querySelector('#image-preview').src = image
+    document.querySelector('#image-preview-container').classList.remove('hidden')
+  } catch (error) {
+    console.error(error)
+    afficherErreurChamp('image', "Impossible de lire l'image sélectionnée.")
+  }
+}
+
+export function initialiserFormulaire() {
+  const form = document.querySelector('#plant-form')
+  const imageInput = document.querySelector('#plant-image')
+
+  imageInput.addEventListener('change', previsualiserImage)
+
+  form.addEventListener('input', (event) => {
+    const nom = event.target.name
+
+    afficherErreurFormulaire('')
+
+    if (!nom || !CHAMPS[nom]) {
+      return
+    }
+
+    const error = document.querySelector(`#${nom}-error`)
+
+    if (!error || error.classList.contains('hidden')) {
+      return
+    }
+
+    afficherErreurChamp(nom, construireErreurs()[nom])
+  })
+}
+
 export function afficherForm() {
   const formContainer = document.querySelector('#plant-form-container')
   formContainer.classList.remove('hidden')
@@ -91,48 +263,48 @@ export function fermerForm() {
 
   formContainer.classList.add('hidden')
   form.reset()
+  reinitialiserErreurs()
+  masquerApercu()
 }
 
 export function validerFormulaire() {
-  const name = document.querySelector('#plant-name').value
-  const scientificName = document.querySelector('#plant-scientific-name').value
-  const category = document.querySelector('#plant-category').value
-  const exposition = document.querySelector('#plant-exposition').value
-  const watering = document.querySelector('#plant-watering').value
-  const quantity = document.querySelector('#plant-quantity').value
-  const price = document.querySelector('#plant-price').value
-  const image = document.querySelector('#plant-image').value
+  const erreurs = construireErreurs()
+  let premierChampInvalide = null
 
-  const errors = {
-    name: !validerNom(name) ? 'Nom invalide (2 à 50 caractères).' : '',
-    scientificName: scientificName.trim() === '' ? 'Le nom scientifique est obligatoire.' : '',
-    category: category.trim() === '' ? 'La catégorie est obligatoire.' : '',
-    exposition: exposition.trim() === '' ? "L'exposition est obligatoire." : '',
-    watering: watering.trim() === '' ? "L'arrosage est obligatoire." : '',
-    quantity: !validerQuantite(quantity) ? 'La quantité doit être un entier positif ou zéro.' : '',
-    price: !validerPrix(price) ? 'Le prix doit être supérieur à zéro.' : '',
-    image: !validerImage(image) ? "L'URL de l'image est invalide." : ''
-  }
+  for (const champ in erreurs) {
+    afficherErreurChamp(champ, erreurs[champ])
 
-  let valide = true
-
-  for (const champ in errors) {
-    const error = document.querySelector(`#${champ}-error`)
-
-    error.textContent = errors[champ]
-    error.classList.toggle('hidden', errors[champ] === '')
-
-    if (errors[champ] !== '') {
-      valide = false
+    if (erreurs[champ] !== '' && premierChampInvalide === null) {
+      premierChampInvalide = champ
     }
   }
 
-  return valide
+  if (premierChampInvalide !== null) {
+    champParNom(premierChampInvalide)?.focus()
+    return false
+  }
+
+  return true
 }
 
-export function ajouterPlant(plants) {
+export async function ajouterPlant(plants) {
   if (!validerFormulaire()) {
-    return
+    return false
+  }
+
+  afficherErreurFormulaire('')
+
+  const fichierImage = document.querySelector('#plant-image').files[0] ?? null
+  let image = ''
+
+  if (fichierImage) {
+    try {
+      image = await lireImage(fichierImage)
+    } catch (error) {
+      console.error(error)
+      afficherErreurChamp('image', "Impossible de lire l'image sélectionnée.")
+      return false
+    }
   }
 
   const newPlant = {
@@ -144,12 +316,24 @@ export function ajouterPlant(plants) {
     watering: document.querySelector('#plant-watering').value.trim(),
     quantity: Number(document.querySelector('#plant-quantity').value),
     price: Number(document.querySelector('#plant-price').value),
-    image: document.querySelector('#plant-image').value.trim()
+    image
+  }
+
+  const plantesSuivantes = [...plants, newPlant]
+
+  try {
+    localStorage.setItem('floraDeskPlants', JSON.stringify(plantesSuivantes))
+  } catch (error) {
+    console.error(error)
+    afficherErreurFormulaire(
+      fichierImage
+        ? "Impossible d'enregistrer la plante : le stockage du navigateur est plein. Essayez une image plus légère."
+        : "Impossible d'enregistrer la plante dans le navigateur."
+    )
+    return false
   }
 
   plants.push(newPlant)
-
-  localStorage.setItem('floraDeskPlants', JSON.stringify(plants))
 
   displayPlants(plants)
 
@@ -162,5 +346,6 @@ export function ajouterPlant(plants) {
   document.querySelector('#stock-value').textContent = `${stock.toFixed(2)} DH`
 
   fermerForm()
-}
 
+  return true
+}

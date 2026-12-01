@@ -2,7 +2,7 @@ import '@fortawesome/fontawesome-free/css/all.min.css'
 import './style.css'
 
 import {
-  displayPlants,afficherForm,fermerForm,ajouterPlant
+  displayPlants, afficherForm, fermerForm, ajouterPlant, initialiserFormulaire
 } from './function.js'
 
 let plants = []
@@ -53,9 +53,11 @@ document.querySelector('#close-form').addEventListener('click', fermerForm)
 
 document.querySelector('#cancel-form').addEventListener('click', fermerForm)
 
-document.querySelector('#plant-form').addEventListener('submit', (event) => {
+initialiserFormulaire()
+
+document.querySelector('#plant-form').addEventListener('submit', async (event) => {
   event.preventDefault()
-  ajouterPlant(plants)
+  await ajouterPlant(plants)
 })
 
 getPlants()
