@@ -112,7 +112,7 @@ deleteButton.addEventListener('click', () => {
   deletePlant(deleteButton.dataset.id)
 })
 
-actions.appendChild(editButton)
+actions.append(editButton,deleteButton)
 
 content.appendChild(actions)
   card.append(media, content)
@@ -470,4 +470,30 @@ export async function modifierPlant(plants, id) {
   fermerForm()
 
   return true
+}
+export function deletePlant(plants, id) {
+  const confirmation = confirm('Voulez-vous vraiment supprimer cette plante ?')
+
+  if (!confirmation) return
+
+  const plantesSuivantes = plants.filter(plant => plant.id !== id)
+
+  try {
+    localStorage.setItem('floraDeskPlants', JSON.stringify(plantesSuivantes))
+  } catch (error) {
+    alert('Erreur lors de la suppression de la plante.')
+    return
+  }
+
+  plants.splice(0, plants.length, ...plantesSuivantes)
+
+  displayPlants(plants)
+
+  document.querySelector('#references-value').textContent = plants.length
+
+  const totalQuantity = plants.reduce((total, plant) => total + plant.quantity, 0)
+  document.querySelector('#quantity-value').textContent = totalQuantity
+
+  const totalStock = plants.reduce((total, plant) => total + plant.quantity * plant.price, 0)
+  document.querySelector('#stock-value').textContent = `${totalStock.toFixed(2)} DH`
 }
