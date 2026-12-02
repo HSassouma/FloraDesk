@@ -9,7 +9,11 @@ import {
   modifierPlant,
   initialiserFormulaire,
   deletePlant,
-  changerPage
+  changerPage,
+  rechercherPlants,
+  filtrerPlants,
+  trierPlants,
+  reinitialiserPagination,
 } from "./function.js";
 
 let plants = [];
@@ -96,3 +100,20 @@ document.querySelector("#next-page").addEventListener("click", () => {
 });
 
 getPlants();
+function actualiserListe() {
+  reinitialiserPagination();
+
+  let result = rechercherPlants(
+    plants,
+    document.querySelector("#search-plant").value,
+  );
+
+  result = filtrerPlants(
+    result,
+    document.querySelector("#filter-category").value,
+  );
+
+  result = trierPlants(result, document.querySelector("#sort-plants").value);
+
+  displayPlants(result);
+}
