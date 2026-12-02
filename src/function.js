@@ -138,7 +138,6 @@ export function displayPlants(plants) {
 
   container.innerHTML = ''
   emptyMessage.classList.toggle('hidden', plants.length > 0)
-
   const debut = (pageActuelle - 1) * PLANTES_PAR_PAGE
   const plantesDeLaPage = plants.slice(debut, debut + PLANTES_PAR_PAGE)
 
@@ -540,4 +539,15 @@ export function deletePlant(plants, id) {
 
   const totalStock = plants.reduce((total, plant) => total + plant.quantity * plant.price, 0)
   document.querySelector('#stock-value').textContent = `${totalStock.toFixed(2)} DH`
+}
+
+export function rechercherPlants(plants, recherche) {
+  const texte = recherche.toLowerCase().trim();
+
+  return plants.filter(plant => {
+    return (
+      plant.name.toLowerCase().includes(texte) ||
+      plant.scientificName.toLowerCase().includes(texte)
+    );
+  });
 }
