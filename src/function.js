@@ -612,13 +612,13 @@ export async function afficherMeteo(){
   document.querySelector("#wind").textContent=`${weather.wind_speed_10m} km/h`
   document.querySelector("#precipitation").textContent=`${weather.precipitation} mm`
 
-  const advice=document.querySelector("#weather-advice")
-  if(weather.precipitation>0){
-    advice.textContent="la pluie est présente . L'arrosage n'est pas néssaire ."
-  }
-  else{
-    advice.textContent="Pas de pluie détectée .Vérifiez l'humidité du sol avant l'arrosage."
-  }
+ const advice = document.querySelector("#weather-advice");
+
+if (weather.precipitation > 0) {
+  advice.textContent = "De la pluie est prévue. L'arrosage n'est probablement pas nécessaire.";
+} else {
+  advice.textContent = "Aucune précipitation actuellement. Vérifiez l'humidité du sol avant d'arroser.";
+}
   }
   catch(err){
 error.textContent=err.message||"Une erreur est survenue."
