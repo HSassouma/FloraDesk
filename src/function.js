@@ -551,3 +551,10 @@ export function rechercherPlants(plants, recherche) {
     );
   });
 }
+export function filtrerPlants(plants, categorie) {
+  if (categorie === "") {
+    return plants;
+  }
+
+  return plants.filter(plant => plant.category === categorie);
+}
