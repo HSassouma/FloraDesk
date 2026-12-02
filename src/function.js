@@ -558,3 +558,23 @@ export function filtrerPlants(plants, categorie) {
 
   return plants.filter(plant => plant.category === categorie);
 }
+
+export function trierPlants(plants,tri){
+  const resultats=[...plants]
+  if(tri==="name-asc"){
+    resultats.sort((a,b)=>a.name.localeCompare(b.name))
+  }
+  else if(tri==="name-desc"){
+    resultats.sort((a,b)=>b.name.localeCompare(a.name))
+  }
+  else if(tri==="price-asc"){
+    resultats.sort((a,b)=>a.price-b.price)
+  }
+  else if(tri==="price-desc"){
+    resultats.sort((a,b)=>b.price-a.price)
+  }
+  else if(tri==="quantity"){
+    resultats.sort((a,b)=>a.quantity-b.quantity)
+  }
+  return resultats
+}
