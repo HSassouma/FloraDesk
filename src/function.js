@@ -578,3 +578,50 @@ export function trierPlants(plants,tri){
   }
   return resultats
 }
+
+export async function afficherMeteo(){
+  const sity=document.querySelector("#city-input").value.trim()
+  const loading=document.querySelector("#weather-loading")
+  const error=document.querySelector("#weather-error")
+  if(city==""){
+    error.textContent("Veuillez saisir une ville")
+    return
+  }
+  loading.classList.remove("hidden")
+  error.classList.add("hidden")
+  try{
+    const cordonneResponse=await fetch( `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=fr&format=json`)
+   if(!cordonneResponse.ok){
+    throw new Error("Erreur lors de la recherche de la villle")
+   }
+   const data=await cordonneResponse.JSON() 
+   if(!data.results||data.results.length===0){
+    throw new Error("ville introuvable")
+   }
+   const {latitude,longitude,name}=data.results[0]
+   const weatherResponce=await fetch( `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation`)
+  if(!weatherResponce.ok){
+    throw new Error("Error lors de la  récupération de la météo . ")
+  }
+  const DATA=weatherResponce.json()
+  const weather=DATA.current
+
+  document.querySelector("#temperature").textContent=`${weather.temperature_2m}°C`
+  document.querySelector("#wind").textContent=`${weather.wind_speed_10m} km/h`
+  document.querySelector("#precipitation").textContent=`${weather.precipitation} mm`
+
+  const advice=document.querySelector("#weather-advice")
+  if(weather.precipitation>0){
+    advice.textContent="la pluie est présente . L'arrosage n'est pas néssaire ."
+  }
+  else{
+    advice.textContent="Pas de pluie détectée .Vérifiez l'humidité du sol avant l'arrosage."
+  }
+  }
+  catch(err){
+error.textContent=err.message||"Une erreur est survenue."
+error.classList.remove("hidden")
+  }finally{
+    loading.classList.add("hidden")
+  }
+}

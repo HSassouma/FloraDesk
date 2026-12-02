@@ -1,11 +1,4 @@
 @import "tailwindcss";
-
-/* ------------------------------------------------------------------
-   FloraDesk — design system visuel
-   Les règles ci-dessous sont volontairement hors couches (@layer) afin
-   de garder la main sur les classes générées par le JavaScript.
-   ------------------------------------------------------------------ */
-
 :root {
   --forest-900: #16301f;
   --forest-800: #1c3b27;
