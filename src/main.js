@@ -117,3 +117,8 @@ function actualiserListe() {
 
   displayPlants(result);
 }
+document.querySelector("#search-plant").addEventListener("input", actualiserListe);
+
+document.querySelector("#filter-category").addEventListener("change", actualiserListe);
+
+document.querySelector("#sort-plants").addEventListener("change", actualiserListe);
