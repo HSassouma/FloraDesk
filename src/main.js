@@ -14,6 +14,7 @@ import {
   filtrerPlants,
   trierPlants,
   reinitialiserPagination,
+  afficherMeteo
 } from "./function.js";
 
 let plants = [];
@@ -122,3 +123,10 @@ document.querySelector("#search-plant").addEventListener("input", actualiserList
 document.querySelector("#filter-category").addEventListener("change", actualiserListe);
 
 document.querySelector("#sort-plants").addEventListener("change", actualiserListe);
+document.querySelector("#search-city").addEventListener("click", afficherMeteo);
+
+document.querySelector("#city-input").addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    afficherMeteo();
+  }
+});

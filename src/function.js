@@ -580,30 +580,32 @@ export function trierPlants(plants,tri){
 }
 
 export async function afficherMeteo(){
-  const sity=document.querySelector("#city-input").value.trim()
+  const city=document.querySelector("#city-input").value.trim()
   const loading=document.querySelector("#weather-loading")
   const error=document.querySelector("#weather-error")
-  if(city==""){
-    error.textContent("Veuillez saisir une ville")
+  if(city===""){
+    error.textContent="Veuillez saisir une ville."
+    error.classList.remove("hidden")
     return
   }
   loading.classList.remove("hidden")
+  error.textContent=""
   error.classList.add("hidden")
   try{
     const cordonneResponse=await fetch( `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=fr&format=json`)
    if(!cordonneResponse.ok){
-    throw new Error("Erreur lors de la recherche de la villle")
+    throw new Error("Erreur lors de la recherche de la ville.")
    }
-   const data=await cordonneResponse.JSON() 
+   const data=await cordonneResponse.json()
    if(!data.results||data.results.length===0){
-    throw new Error("ville introuvable")
+    throw new Error("Ville introuvable.")
    }
-   const {latitude,longitude,name}=data.results[0]
+   const {latitude,longitude}=data.results[0]
    const weatherResponce=await fetch( `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation`)
   if(!weatherResponce.ok){
-    throw new Error("Error lors de la  récupération de la météo . ")
+    throw new Error("Erreur lors de la récupération de la météo.")
   }
-  const DATA=weatherResponce.json()
+  const DATA=await weatherResponce.json()
   const weather=DATA.current
 
   document.querySelector("#temperature").textContent=`${weather.temperature_2m}°C`
