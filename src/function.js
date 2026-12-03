@@ -627,3 +627,23 @@ error.classList.remove("hidden")
     loading.classList.add("hidden")
   }
 }
+
+export function afficherAlert(plants){
+  const alert=plants.filter(plant=>{
+    return plant.quantity<=5
+  })
+  const container=document.querySelector("#stock-alerts")
+  container.innerHTML=""
+  if(alerts.length===0){
+    container.textContent="Aucun plante à réapprovisionner."
+    return
+  }
+alert.forEach(p=>{
+  const div=document.createElement("div")
+  div.innerHTML=` <p>${plant.name}</p>
+      <span>Stock restant : ${plant.quantity}</span>`
+      container.appendChild(div)
+}
+
+)
+}
