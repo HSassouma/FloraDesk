@@ -1,10 +1,10 @@
-
 const TYPES_IMAGE_ACCEPTES = ['image/jpeg', 'image/png', 'image/webp']
 const TAILLE_MAX_IMAGE = 5 * 1024 * 1024
 
 export function validerNom(name) {
+  const valeur = String(name ?? '').trim()
   const regex = /^[\p{L}\s'-]{2,50}$/u
-  return regex.test(String(name).trim())
+  return regex.test(valeur)
 }
 
 export function validerTexteObligatoire(value) {
@@ -34,11 +34,19 @@ export function validerQuantite(quantity) {
 }
 
 export function validerFormatImage(file) {
-  return Boolean(file) && TYPES_IMAGE_ACCEPTES.includes(file.type)
+  if (!file) {
+    return false
+  }
+
+  return TYPES_IMAGE_ACCEPTES.includes(file.type)
 }
 
-export function validerTailleImage(file) {
-  return Boolean(file) && file.size <= TAILLE_MAX_IMAGE
+function validerTailleImage(file) {
+  if (!file) {
+    return false
+  }
+
+  return file.size <= TAILLE_MAX_IMAGE
 }
 
 export function validerImage(file) {

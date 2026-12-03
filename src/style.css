@@ -16,7 +16,7 @@
   --color-line-strong: #d5dfcf;
   --color-ink: #17261c;
   --color-muted: #5f7164;
-  --color-soft: #7d8c80;
+  --color-soft: #66766a;
   --color-danger: #b34242;
   --color-danger-bg: #fdf3f2;
   --color-warning: #8a6a1f;
@@ -35,5 +35,65 @@
   :focus-visible {
     outline: 2px solid var(--color-moss-600);
     outline-offset: 2px;
+  }
+
+  body {
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+  }
+
+  dialog[open] {
+    animation: dialog-in 180ms ease-out both;
+  }
+
+  dialog[open]::backdrop {
+    animation: backdrop-in 180ms ease-out both;
+  }
+}
+
+@layer utilities {
+  .alerts-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+
+  .alerts-scroll::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .alerts-scroll::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background-color: var(--color-line-strong);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
