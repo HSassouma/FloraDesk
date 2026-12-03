@@ -14,7 +14,8 @@ import {
   filtrerPlants,
   trierPlants,
   reinitialiserPagination,
-  afficherMeteo
+  afficherMeteo,
+  afficherAlert
 } from "./function.js";
 
 let plants = [];
@@ -37,6 +38,7 @@ async function getPlants() {
     }
 
     displayPlants(plants);
+    afficherAlert(plants)
     updateKPI();
   } catch (error) {
     console.error(error);

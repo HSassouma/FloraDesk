@@ -1,283 +1,354 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" class="scroll-smooth scroll-pt-[88px] max-lg:scroll-pt-3">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FloraDesk</title>
+    <meta
+      name="description"
+      content="FloraDesk, le tableau de bord de votre pépinière : inventaire des plantes, alertes de stock et météo agricole."
+    />
+    <meta name="theme-color" content="#16301f" />
+    <link rel="icon" type="image/jpeg" href="/logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>FloraDesk — Pépinière intelligente</title>
   </head>
-  <body>
-    <div class="app-shell">
-      <aside class="sidebar">
-        <a class="brand" href="#dashboard" aria-label="FloraDesk">
-          <span class="brand-mark">
-            <img src="/logo.jpg" alt="FloraDesk" />
+  <body class="min-h-screen bg-sand font-sans text-[15px] leading-normal text-ink antialiased selection:bg-[#d9ead1] selection:text-[#17351f]">
+    <div class="flex min-h-screen max-lg:block">
+      <aside class="sticky top-0 flex h-screen w-[248px] shrink-0 flex-col gap-[26px] self-start bg-forest-900 px-4 pb-5 pt-[22px] text-[#e7eee7] max-lg:z-30 max-lg:h-auto max-lg:w-full max-lg:flex-row max-lg:flex-wrap max-lg:items-center max-lg:gap-3 max-lg:px-5 max-lg:py-2.5 max-sm:gap-2 max-sm:px-3.5 max-sm:py-2.5">
+        <a class="inline-block self-start no-underline max-lg:self-center" href="#dashboard" aria-label="FloraDesk">
+          <span class="block h-14 w-[196px] overflow-hidden rounded-tile bg-white max-lg:h-[42px] max-lg:w-[148px]">
+            <img src="/logo.jpg" alt="FloraDesk" class="h-full w-full object-cover object-center" />
           </span>
         </a>
 
-        <nav class="sidebar-nav" aria-label="Navigation principale">
-          <a href="#dashboard" class="nav-link is-active" aria-current="page">
-            <i class="fa-solid fa-table-columns" aria-hidden="true"></i>
+        <nav class="flex flex-col gap-1 max-lg:flex-row max-lg:gap-1 max-sm:order-3 max-sm:w-full max-sm:border-t max-sm:border-white/10 max-sm:pt-1.5" aria-label="Navigation principale">
+          <a href="#dashboard" class="flex items-center gap-2.5 rounded-field bg-white/[0.11] px-3 py-2.5 text-sm font-medium text-white no-underline transition-colors duration-150 hover:bg-white/[0.06] hover:text-white max-lg:px-2.5 max-lg:py-2 max-lg:text-[13px] max-sm:flex-1 max-sm:justify-center max-sm:px-2 max-sm:py-1.5 max-sm:text-[12.5px]" aria-current="page">
+            <i class="fa-solid fa-table-columns w-4 text-center text-sm text-[#b6d4a8] max-sm:w-auto max-sm:text-xs" aria-hidden="true"></i>
             Tableau de bord
           </a>
-          <a href="#inventaire" class="nav-link">
-            <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+          <a href="#inventaire" class="flex items-center gap-2.5 rounded-field px-3 py-2.5 text-sm font-medium text-[#c8d7cc] no-underline transition-colors duration-150 hover:bg-white/[0.06] hover:text-white max-lg:px-2.5 max-lg:py-2 max-lg:text-[13px] max-sm:flex-1 max-sm:justify-center max-sm:px-2 max-sm:py-1.5 max-sm:text-[12.5px]">
+            <i class="fa-solid fa-leaf w-4 text-center text-sm text-[#94ae99] max-sm:w-auto max-sm:text-xs" aria-hidden="true"></i>
             Mes plantes
           </a>
         </nav>
 
-        <div class="sidebar-footer">
-          <button id="add-plant" type="button" class="sidebar-add">
+        <div class="mt-auto max-lg:ml-auto max-lg:mt-0 max-sm:order-2">
+          <button id="add-plant" type="button" class="inline-flex h-[42px] w-full cursor-pointer items-center justify-center gap-2 rounded-field border-0 bg-moss-500 px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#579a43] max-lg:h-[38px] max-lg:w-auto max-lg:text-[13px]">
             <i class="fa-solid fa-plus" aria-hidden="true"></i>
             Ajouter une plante
           </button>
         </div>
       </aside>
 
-      <div class="app-main">
-        <header class="topbar">
-          <div class="search">
-            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <div class="flex min-w-0 flex-1 flex-col">
+        <header class="sticky top-0 z-20 flex min-h-[72px] items-center gap-4 border-b border-line bg-white/95 px-8 py-3 backdrop-blur-md max-lg:static max-lg:px-5 max-sm:min-h-0 max-sm:gap-2.5 max-sm:px-3.5 max-sm:py-2.5">
+          <div class="relative flex h-[42px] max-w-[440px] flex-1 items-center rounded-field border border-line-strong bg-[#f8faf6] transition duration-150 focus-within:border-moss-600 focus-within:bg-white focus-within:shadow-[0_0_0_3px_rgba(63,125,44,0.12)] max-sm:h-10">
+            <i class="pointer-events-none absolute left-3.5 text-[13px] text-soft" aria-hidden="true"></i>
             <input
               type="text"
               id="search-plant"
               placeholder="Rechercher une plante..."
               aria-label="Rechercher une plante"
               autocomplete="off"
+              class="h-full w-full rounded-field border-0 bg-transparent py-0 pl-[38px] pr-3.5 text-sm text-ink outline-none placeholder:text-soft"
             />
           </div>
 
-          <div class="topbar-actions">
-            <button type="button" aria-label="Notifications" class="icon-button">
+          <div class="ml-auto flex items-center gap-1.5 max-sm:gap-0.5">
+            <a
+              id="alerts-link"
+              href="#alertes"
+              aria-label="Voir les alertes de stock"
+              class="relative inline-flex h-10 w-10 items-center justify-center rounded-full bg-transparent text-base text-muted no-underline transition-colors duration-150 hover:bg-leaf-50 hover:text-moss-700 max-sm:h-9 max-sm:w-9 max-sm:text-[15px]"
+            >
               <i class="fa-solid fa-bell" aria-hidden="true"></i>
-              <span class="dot" aria-hidden="true"></span>
-            </button>
-            <button type="button" aria-label="Profil" class="icon-button">
-              <i class="fa-solid fa-circle-user" aria-hidden="true"></i>
-            </button>
+              <span
+                id="alerts-count"
+                class="absolute -right-0.5 -top-0.5 hidden min-w-[17px] items-center justify-center rounded-full bg-[#d06060] px-1 text-[10px] font-bold leading-[17px] text-white shadow-[0_0_0_2px_#ffffff]"
+                aria-hidden="true"
+              >0</span>
+            </a>
           </div>
         </header>
 
-        <main class="page">
-          <section id="dashboard" class="welcome">
-            <div class="welcome-text">
-              <p class="welcome-kicker">Tableau de bord</p>
-              <h1>Bienvenue sur FloraDesk</h1>
-              <p>
+        <main class="mx-auto flex w-full max-w-[1200px] flex-col gap-5 px-8 pb-14 pt-[26px] max-lg:px-5 max-lg:pb-12 max-lg:pt-5 max-sm:gap-3.5 max-sm:px-3.5 max-sm:pb-10 max-sm:pt-3.5">
+          <section id="dashboard" class="flex min-h-[152px] items-center justify-between gap-6 rounded-card border border-line bg-white bg-[linear-gradient(90deg,rgba(255,255,255,0.93)_0%,rgba(255,255,255,0.87)_48%,rgba(255,255,255,0.62)_100%),url('/Jardin%20botanique%20baign%C3%A9%20de%20lumi%C3%A8re.png')] bg-cover bg-center bg-no-repeat p-[28px_30px] shadow-soft max-sm:min-h-0 max-sm:bg-[linear-gradient(rgba(255,255,255,0.9),rgba(255,255,255,0.88)),url('/Jardin%20botanique%20baign%C3%A9%20de%20lumi%C3%A8re.png')] max-sm:p-[20px_18px]">
+            <div>
+              <p class="mb-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-moss-600">Tableau de bord</p>
+              <h1 class="m-0 text-[22px] font-semibold tracking-[-0.015em] text-ink max-sm:text-[19px]">Bienvenue sur FloraDesk</h1>
+              <p class="mt-2 max-w-[56ch] text-sm text-muted max-sm:text-[13px]">
                 Suivez votre inventaire, vos stocks critiques et la météo de votre
                 pépinière en un coup d'œil.
               </p>
             </div>
           </section>
 
-          <section class="kps" aria-label="Indicateurs clés du stock">
-            <div id="referance" class="kpi-card">
-              <div class="kpi-head">
-                <p class="kpi-label">Références</p>
-                <span class="kpi-icon">
+          <section class="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-3.5 lg:grid-cols-3 lg:gap-5" aria-label="Indicateurs clés du stock">
+            <div id="referance" class="rounded-card border border-line bg-surface p-5 shadow-soft">
+              <div class="flex items-center justify-between gap-3">
+                <p class="m-0 text-xs font-semibold uppercase tracking-[0.06em] text-muted">Références</p>
+                <span class="inline-flex h-[38px] w-[38px] items-center justify-center rounded-field bg-leaf-50 text-[15px] text-moss-600">
                   <i class="fa-solid fa-seedling" aria-hidden="true"></i>
                 </span>
               </div>
-              <h2 id="references-value" class="kpi-value">0</h2>
+              <h2 id="references-value" class="mb-0 mt-4 text-[30px] font-semibold leading-none tracking-[-0.03em] text-ink tabular-nums max-sm:mt-3 max-sm:text-[26px]">0</h2>
             </div>
 
-            <div id="quantite" class="kpi-card">
-              <div class="kpi-head">
-                <p class="kpi-label">Stock total</p>
-                <span class="kpi-icon">
+            <div id="quantite" class="rounded-card border border-line bg-surface p-5 shadow-soft">
+              <div class="flex items-center justify-between gap-3">
+                <p class="m-0 text-xs font-semibold uppercase tracking-[0.06em] text-muted">Stock total</p>
+                <span class="inline-flex h-[38px] w-[38px] items-center justify-center rounded-field bg-leaf-50 text-[15px] text-moss-600">
                   <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
                 </span>
               </div>
-              <h2 id="quantity-value" class="kpi-value">0</h2>
+              <h2 id="quantity-value" class="mb-0 mt-4 text-[30px] font-semibold leading-none tracking-[-0.03em] text-ink tabular-nums max-sm:mt-3 max-sm:text-[26px]">0</h2>
             </div>
 
-            <div id="stock" class="kpi-card">
-              <div class="kpi-head">
-                <p class="kpi-label">Valeur du stock</p>
-                <span class="kpi-icon">
+            <div id="stock" class="rounded-card border border-line bg-surface p-5 shadow-soft">
+              <div class="flex items-center justify-between gap-3">
+                <p class="m-0 text-xs font-semibold uppercase tracking-[0.06em] text-muted">Valeur du stock</p>
+                <span class="inline-flex h-[38px] w-[38px] items-center justify-center rounded-field bg-leaf-50 text-[15px] text-moss-600">
                   <i class="fa-solid fa-sack-dollar" aria-hidden="true"></i>
                 </span>
               </div>
-              <h2 id="stock-value" class="kpi-value">0 DH</h2>
+              <h2 id="stock-value" class="mb-0 mt-4 text-[30px] font-semibold leading-none tracking-[-0.03em] text-ink tabular-nums max-sm:mt-3 max-sm:text-[26px]">0 DH</h2>
             </div>
           </section>
 
-          <div class="dashboard-grid">
-            <section class="panel" aria-label="Météo agricole">
-              <div class="panel-head">
+          <div class="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+            <section class="rounded-card border border-line bg-surface p-[22px] shadow-soft max-sm:p-4 xl:col-start-1 xl:row-start-1" aria-label="Météo agricole">
+              <div class="mb-[18px] flex flex-wrap items-start justify-between gap-3.5">
                 <div>
-                  <h2 class="panel-title">Météo agricole</h2>
-                  <p class="panel-subtitle">
+                  <h2 class="m-0 text-base font-semibold tracking-[-0.01em] text-ink">Météo agricole</h2>
+                  <p class="mt-1 text-[13px] text-muted">
                     Consultez la météo de votre ville
                   </p>
                 </div>
 
-                <div class="weather-search">
+                <div class="flex gap-2 max-sm:w-full">
                   <input
                     type="text"
                     id="city-input"
                     placeholder="Entrez une ville..."
                     aria-label="Nom de la ville"
-                    class="field-input"
+                    class="h-[42px] w-[190px] rounded-field border border-line-strong bg-white px-3 text-sm text-ink outline-none transition duration-150 placeholder:text-soft hover:border-[#c3d3bb] focus:border-moss-600 focus:shadow-[0_0_0_3px_rgba(63,125,44,0.12)] max-sm:h-10 max-sm:w-auto max-sm:flex-1"
                   />
                   <button
                     id="search-city"
                     type="button"
                     aria-label="Rechercher la météo"
-                    class="button button-primary button-icon"
+                    class="inline-flex h-[42px] w-[42px] cursor-pointer items-center justify-center rounded-field border border-moss-700 bg-moss-700 p-0 text-[13.5px] font-semibold text-white transition duration-150 hover:border-[#275620] hover:bg-[#275620] max-sm:h-10 max-sm:w-10"
                   >
                     <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                   </button>
                 </div>
               </div>
 
-              <div class="weather-stats">
-                <div class="weather-stat">
-                  <i
-                    class="fa-solid fa-temperature-half"
-                    aria-hidden="true"
-                  ></i>
-                  <p class="weather-label">Température</p>
-                  <h3 id="temperature" class="weather-value">-- °C</h3>
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div class="rounded-tile border border-line bg-[#f8faf5] p-4">
+                  <i class="fa-solid fa-temperature-half text-base text-moss-600" aria-hidden="true"></i>
+                  <p class="mt-3 text-[12.5px] text-muted">Température</p>
+                  <h3 id="temperature" class="mb-0 mt-1 text-xl font-semibold tracking-[-0.02em] text-ink tabular-nums">-- °C</h3>
                 </div>
 
-                <div class="weather-stat">
-                  <i class="fa-solid fa-wind" aria-hidden="true"></i>
-                  <p class="weather-label">Vitesse du vent</p>
-                  <h3 id="wind" class="weather-value">-- km/h</h3>
+                <div class="rounded-tile border border-line bg-[#f8faf5] p-4">
+                  <i class="fa-solid fa-wind text-base text-moss-600" aria-hidden="true"></i>
+                  <p class="mt-3 text-[12.5px] text-muted">Vitesse du vent</p>
+                  <h3 id="wind" class="mb-0 mt-1 text-xl font-semibold tracking-[-0.02em] text-ink tabular-nums">-- km/h</h3>
                 </div>
 
-                <div class="weather-stat">
-                  <i class="fa-solid fa-cloud-rain" aria-hidden="true"></i>
-                  <p class="weather-label">Précipitations</p>
-                  <h3 id="precipitation" class="weather-value">-- mm</h3>
+                <div class="rounded-tile border border-line bg-[#f8faf5] p-4">
+                  <i class="fa-solid fa-cloud-rain text-base text-moss-600" aria-hidden="true"></i>
+                  <p class="mt-3 text-[12.5px] text-muted">Précipitations</p>
+                  <h3 id="precipitation" class="mb-0 mt-1 text-xl font-semibold tracking-[-0.02em] text-ink tabular-nums">-- mm</h3>
                 </div>
               </div>
 
-              <div class="advice">
-                <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+              <div class="mt-4 flex items-start gap-3 rounded-tile border border-warning-border bg-warning-bg px-4 py-3.5">
+                <i class="fa-solid fa-lightbulb mt-0.5 text-[15px] text-[#b4892a]" aria-hidden="true"></i>
                 <div>
-                  <h3 class="advice-title">Conseil d'arrosage</h3>
-                  <p id="weather-advice" class="advice-text">
+                  <h3 class="m-0 text-[13.5px] font-semibold text-ink">Conseil d'arrosage</h3>
+                  <p id="weather-advice" class="mt-[3px] text-[13px] text-muted">
                     Sélectionnez une ville pour obtenir un conseil.
                   </p>
                 </div>
               </div>
 
-              <p id="weather-loading" class="hidden status status-loading" role="status">
+              <p id="weather-loading" class="mt-3.5 hidden text-[13px] text-moss-700" role="status">
                 Chargement de la météo...
               </p>
 
-              <p id="weather-error" class="status status-error" role="alert"></p>
+              <p id="weather-error" class="mt-3.5 text-[13px] text-danger empty:hidden" role="alert"></p>
             </section>
 
-            <section class="panel panel-alert" aria-label="Alertes de stock">
-              <div class="panel-head">
+            <section id="alertes" class="flex flex-col items-start rounded-card border border-line bg-surface p-[22px] shadow-soft max-sm:p-4 xl:col-start-2 xl:row-span-2 xl:row-start-1" aria-label="Alertes de stock">
+              <div class="mb-[18px] flex w-full flex-wrap items-start justify-between gap-3.5">
                 <div>
-                  <h2 class="panel-title">Alertes de stock</h2>
-                  <p class="panel-subtitle">Plantes à réapprovisionner</p>
+                  <div class="flex items-center gap-2">
+                    <h2 class="m-0 text-base font-semibold tracking-[-0.01em] text-ink">Alertes de stock</h2>
+                    <span id="alerts-total" class="rounded-full bg-warning-bg px-2 py-0.5 text-[11.5px] font-semibold tabular-nums text-[#8a6a1f]">0</span>
+                  </div>
+                  <p class="mt-1 text-[13px] text-muted">Plantes à réapprovisionner</p>
                 </div>
-                <span class="alert-badge">
+                <span class="inline-flex h-[38px] w-[38px] items-center justify-center rounded-field bg-warning-bg text-[15px] text-[#b4892a]">
                   <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
                 </span>
               </div>
 
-              <p class="alert-text">
-                Le seuil d'alerte est fixé à 5 unités. Les plantes concernées sont
-                signalées « Stock critique » dans votre inventaire.
-              </p>
+              <div id="stock-alerts" class="mt-1 flex max-h-[430px] w-full flex-col gap-2 overflow-y-auto pr-1 max-sm:max-h-[330px]" aria-live="polite">
+                <p class="w-full rounded-tile border border-dashed border-line-strong bg-[#f9fbf7] px-6 py-10 text-center text-sm font-medium text-muted">Chargement des alertes...</p>
+              </div>
 
-              <a href="#inventaire" class="text-link">
+              <a href="#inventaire" class="group mt-auto inline-flex items-center gap-2 pt-4 text-[13.5px] font-semibold text-moss-700 no-underline transition-colors hover:text-moss-600">
                 Voir l'inventaire
-                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                <i class="fa-solid fa-arrow-right text-[11px] transition-transform group-hover:translate-x-0.5" aria-hidden="true"></i>
               </a>
             </section>
+
+            <section id="inventaire" class="rounded-card border border-line bg-surface p-[22px] shadow-soft max-sm:p-4 xl:col-start-1 xl:row-start-2">
+              <div class="mb-[18px] flex flex-wrap items-start justify-between gap-3.5">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="m-0 text-base font-semibold tracking-[-0.01em] text-ink">Mon inventaire</h2>
+                    <span id="inventory-count" class="rounded-full bg-leaf-100 px-2 py-0.5 text-[11.5px] font-semibold tabular-nums text-moss-700">0</span>
+                  </div>
+                  <p class="mt-1 text-[13px] text-muted">Gérez et suivez vos plantes</p>
+                </div>
+              </div>
+
+              <div class="mb-5 flex flex-wrap gap-3.5 border-b border-line pb-5 max-sm:gap-2.5">
+                <div class="flex min-w-[190px] flex-col gap-1.5 max-sm:min-w-0 max-sm:flex-[1_1_140px]">
+                  <label for="filter-category" class="text-[11px] font-semibold uppercase tracking-[0.08em] text-soft">Catégorie</label>
+                  <select
+                    id="filter-category"
+                    aria-label="Filtrer par catégorie"
+                    class="h-[42px] w-full cursor-pointer rounded-field border border-line-strong bg-white px-3 pr-8 text-sm text-ink outline-none transition duration-150 hover:border-[#c3d3bb] focus:border-moss-600 focus:shadow-[0_0_0_3px_rgba(63,125,44,0.12)]"
+                  >
+                    <option value="">Toutes les catégories</option>
+                    <option value="Intérieur">Intérieur</option>
+                    <option value="Aromatique">Aromatique</option>
+                    <option value="Arbre fruitier">Arbre fruitier</option>
+                    <option value="Succulente">Succulente</option>
+                  </select>
+                </div>
+
+                <div class="flex min-w-[190px] flex-col gap-1.5 max-sm:min-w-0 max-sm:flex-[1_1_140px]">
+                  <label for="sort-plants" class="text-[11px] font-semibold uppercase tracking-[0.08em] text-soft">Tri</label>
+                  <select
+                    id="sort-plants"
+                    aria-label="Trier les plantes"
+                    class="h-[42px] w-full cursor-pointer rounded-field border border-line-strong bg-white px-3 pr-8 text-sm text-ink outline-none transition duration-150 hover:border-[#c3d3bb] focus:border-moss-600 focus:shadow-[0_0_0_3px_rgba(63,125,44,0.12)]"
+                  >
+                    <option value="">Trier par</option>
+                    <option value="name-asc">Nom A-Z</option>
+                    <option value="name-desc">Nom Z-A</option>
+                    <option value="price-asc">Prix croissant</option>
+                    <option value="price-desc">Prix décroissant</option>
+                    <option value="quantity">Quantité</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="plants-container" class="grid grid-cols-1 gap-[18px] sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-2" aria-live="polite">
+                <p class="col-span-full rounded-card border border-dashed border-line-strong bg-[#f9fbf7] px-6 py-14 text-center text-sm font-medium text-muted">
+                  Chargement de l'inventaire...
+                </p>
+              </div>
+
+              <div id="plants-empty" class="mt-[18px] hidden rounded-card border border-dashed border-line-strong bg-[#f9fbf7] px-6 py-12 text-center">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-leaf-100 text-lg text-moss-600">
+                  <i class="fa-solid fa-seedling" aria-hidden="true"></i>
+                </span>
+                <p class="mt-3 text-sm font-semibold text-ink">Aucune plante trouvée</p>
+                <p class="mx-auto mt-1 max-w-[38ch] text-[13px] text-muted">
+                  Aucun résultat ne correspond à votre recherche ou à vos filtres.
+                </p>
+                <button
+                  id="reset-filters"
+                  type="button"
+                  class="mt-4 inline-flex h-[36px] cursor-pointer items-center justify-center rounded-field border border-line-strong bg-white px-4 text-[13px] font-semibold text-[#33463a] transition duration-150 hover:border-[#c3d3bb] hover:bg-leaf-50 hover:text-moss-700"
+                >
+                  Réinitialiser les filtres
+                </button>
+              </div>
+
+              <div id="plants-error" class="mt-[18px] hidden rounded-card border border-dashed border-[#e6bfbb] bg-danger-bg px-6 py-12 text-center">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-lg text-danger">
+                  <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                </span>
+                <p class="mt-3 text-sm font-semibold text-ink">Impossible de charger l'inventaire</p>
+                <p id="plants-error-message" class="mx-auto mt-1 max-w-[42ch] text-[13px] text-muted">
+                  Une erreur est survenue pendant le chargement des plantes.
+                </p>
+                <button
+                  id="retry-plants"
+                  type="button"
+                  class="mt-4 inline-flex h-[36px] cursor-pointer items-center justify-center rounded-field border border-moss-700 bg-moss-700 px-4 text-[13px] font-semibold text-white transition duration-150 hover:border-[#275620] hover:bg-[#275620]"
+                >
+                  Réessayer
+                </button>
+              </div>
+
+              <div id="plants-pagination" class="mt-6 hidden flex flex-wrap items-center justify-center gap-3">
+                <button id="prev-page" type="button" class="inline-flex h-[38px] cursor-pointer items-center justify-center gap-2 rounded-field border border-line-strong bg-white px-4 text-[13.5px] font-semibold text-[#33463a] transition duration-150 enabled:hover:border-[#c3d3bb] enabled:hover:bg-leaf-50 enabled:hover:text-moss-700 disabled:cursor-not-allowed disabled:opacity-50">
+                  <i class="fa-solid fa-chevron-left text-[11px]" aria-hidden="true"></i>
+                  Précédent
+                </button>
+
+                <span id="page-info" class="min-w-[110px] text-center text-[13.5px] font-medium text-muted tabular-nums" aria-live="polite">
+                  Page 1 / 1
+                </span>
+
+                <button id="next-page" type="button" class="inline-flex h-[38px] cursor-pointer items-center justify-center gap-2 rounded-field border border-line-strong bg-white px-4 text-[13.5px] font-semibold text-[#33463a] transition duration-150 enabled:hover:border-[#c3d3bb] enabled:hover:bg-leaf-50 enabled:hover:text-moss-700 disabled:cursor-not-allowed disabled:opacity-50">
+                  Suivant
+                  <i class="fa-solid fa-chevron-right text-[11px]" aria-hidden="true"></i>
+                </button>
+              </div>
+            </section>
           </div>
-
-          <section id="inventaire" class="panel">
-            <div class="panel-head">
-              <div>
-                <h2 class="panel-title">Mon inventaire</h2>
-                <p class="panel-subtitle">Gérez et suivez vos plantes</p>
-              </div>
-            </div>
-
-            <div class="toolbar">
-              <div class="toolbar-field">
-                <label for="filter-category" class="toolbar-label">Catégorie</label>
-                <select
-                  id="filter-category"
-                  aria-label="Filtrer par catégorie"
-                  class="field-input"
-                >
-                  <option value="">Toutes les catégories</option>
-                  <option value="Intérieur">Intérieur</option>
-                  <option value="Aromatique">Aromatique</option>
-                  <option value="Arbre fruitier">Arbre fruitier</option>
-                  <option value="Succulente">Succulente</option>
-                </select>
-              </div>
-
-              <div class="toolbar-field">
-                <label for="sort-plants" class="toolbar-label">Tri</label>
-                <select
-                  id="sort-plants"
-                  aria-label="Trier les plantes"
-                  class="field-input"
-                >
-                  <option value="">Trier par</option>
-                  <option value="name-asc">Nom A-Z</option>
-                  <option value="name-desc">Nom Z-A</option>
-                  <option value="price-asc">Prix croissant</option>
-                  <option value="price-desc">Prix décroissant</option>
-                  <option value="quantity">Quantité</option>
-                </select>
-              </div>
-            </div>
-
-            <div id="plants-container" class="plants-grid" aria-live="polite"></div>
-
-            <p id="plants-empty" class="hidden empty-state">
-              Aucune plante trouvée.
-            </p>
-
-            <div id="plants-pagination" class="hidden pagination">
-              <button id="prev-page" type="button" class="button">
-                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
-                Précédent
-              </button>
-
-              <span id="page-info" class="page-info" aria-live="polite">
-                Page 1 / 1
-              </span>
-
-              <button id="next-page" type="button" class="button">
-                Suivant
-                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-              </button>
-            </div>
-          </section>
         </main>
       </div>
     </div>
 
-    <section class="formulaire">
-      <div id="plant-form-container" class="hidden modal">
-        <form id="plant-form" novalidate class="modal-card">
-          <div class="modal-head">
-            <h2 id="plant-form-title">Ajouter une plante</h2>
+    <dialog
+      id="plant-form-container"
+      aria-labelledby="plant-form-title"
+      class="m-auto max-h-[92dvh] w-[calc(100%-2rem)] max-w-[560px] overflow-hidden rounded-card border-0 bg-white p-0 text-ink shadow-[0_24px_60px_-30px_rgba(12,30,18,0.45)] backdrop:bg-[rgba(16,30,20,0.45)] backdrop:backdrop-blur-[2px]"
+    >
+        <form id="plant-form" novalidate class="max-h-[92dvh] w-full overflow-y-auto p-6 max-sm:p-[18px]">
+          <datalist id="category-options"></datalist>
+          <datalist id="exposition-options">
+            <option value="Plein soleil"></option>
+            <option value="Mi-ombre"></option>
+            <option value="Ombre"></option>
+            <option value="Lumière indirecte"></option>
+          </datalist>
+          <datalist id="watering-options">
+            <option value="Faible"></option>
+            <option value="Modéré"></option>
+            <option value="Fréquent"></option>
+          </datalist>
+
+          <div class="mb-[18px] flex items-center justify-between gap-3">
+            <h2 id="plant-form-title" class="m-0 text-lg font-semibold tracking-[-0.015em] text-ink">Ajouter une plante</h2>
             <button
               type="button"
               id="close-form"
               aria-label="Fermer"
-              class="icon-button icon-button-quiet"
+              class="inline-flex h-[34px] w-[34px] cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-[15px] text-muted transition-colors duration-150 hover:bg-danger-bg hover:text-danger"
             >
               <i class="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>
           </div>
 
-          <div class="form-grid">
-            <div class="form-field">
-              <label for="plant-name">Nom</label>
+          <div class="grid grid-cols-2 gap-3.5 max-sm:grid-cols-1">
+            <div class="flex flex-col">
+              <label for="plant-name" class="mb-1.5 text-[12.5px] font-semibold text-[#33463a]">Nom</label>
               <input
                 id="plant-name"
                 name="name"
@@ -285,13 +356,13 @@
                 required
                 aria-describedby="name-error"
                 aria-invalid="false"
-                class="field-input"
+                class="h-[42px] w-full rounded-field border border-line-strong bg-white px-3 text-sm text-ink outline-none transition duration-150 placeholder:text-soft hover:border-[#c3d3bb] focus:border-moss-600 focus:shadow-[0_0_0_3px_rgba(63,125,44,0.12)] aria-invalid:border-[#dcaeaa]"
               />
-              <p id="name-error" class="hidden field-error"></p>
+              <p id="name-error" class="mt-1.5 hidden text-[12.5px] text-danger"></p>
             </div>
 
-            <div class="form-field">
-              <label for="plant-scientific-name">Nom scientifique</label>
+            <div class="flex flex-col">
+              <label for="plant-scientific-name" class="mb-1.5 text-[12.5px] font-semibold text-[#33463a]">Nom scientifique</label>
               <input
                 id="plant-scientific-name"
                 name="scientificName"
@@ -299,13 +370,13 @@
                 required
                 aria-describedby="scientificName-error"
                 aria-invalid="false"
-                class="field-input"
+                class="h-[42px] w-full rounded-field border border-line-strong bg-white px-3 text-sm text-ink outline-none transition duration-150 placeholder:text-soft hover:border-[#c3d3bb] focus:border-moss-600 focus:shadow-[0_0_0_3px_rgba(63,125,44,0.12)] aria-invalid:border-[#dcaeaa]"
               />
-              <p id="scientificName-error" class="hidden field-error"></p>
+              <p id="scientificName-error" class="mt-1.5 hidden text-[12.5px] text-danger"></p>
             </div>
 
-            <div class="form-field">
-              <label for="plant-category">Catégorie</label>
+            <div class="flex flex-col">
+              <label for="plant-category" class="mb-1.5 text-[12.5px] font-semibold text-[#33463a]">Catégorie</label>
               <input
                 id="plant-category"
                 name="category"
@@ -313,13 +384,13 @@
                 required
                 aria-describedby="category-error"
                 aria-invalid="false"
-                class="field-input"
+                class="h-[42px] w-full rounded-field border border-line-strong bg-white px-3 text-sm text-ink outline-none transition duration-150 placeholder:text-soft hover:border-[#c3d3bb] focus:border-moss-600 focus:shadow-[0_0_0_3px_rgba(63,125,44,0.12)] aria-invalid:border-[#dcaeaa]"
               />
-              <p id="category-error" class="hidden field-error"></p>
+              <p id="category-error" class="mt-1.5 hidden text-[12.5px] text-danger"></p>
             </div>
 
-            <div class="form-field">
-              <label for="plant-exposition">Exposition</label>
+            <div class="flex flex-col">
+              <label for="plant-exposition" class="mb-1.5 text-[12.5px] font-semibold text-[#33463a]">Exposition</label>
               <input
                 id="plant-exposition"
                 name="exposition"
@@ -327,13 +398,13 @@
                 required
                 aria-describedby="exposition-error"
                 aria-invalid="false"
-                class="field-input"
+                class="h-[42px] w-full rounded-field border border-line-strong bg-white px-3 text-sm text-ink outline-none transition duration-150 placeholder:text-soft hover:border-[#c3d3bb] focus:border-moss-600 focus:shadow-[0_0_0_3px_rgba(63,125,44,0.12)] aria-invalid:border-[#dcaeaa]"
               />
-              <p id="exposition-error" class="hidden field-error"></p>
+              <p id="exposition-error" class="mt-1.5 hidden text-[12.5px] text-danger"></p>
             </div>
 
-            <div class="form-field">
-              <label for="plant-watering">Arrosage</label>
+            <div class="flex flex-col">
+              <label for="plant-watering" class="mb-1.5 text-[12.5px] font-semibold text-[#33463a]">Arrosage</label>
               <input
                 id="plant-watering"
                 name="watering"
@@ -341,13 +412,13 @@
                 required
                 aria-describedby="watering-error"
                 aria-invalid="false"
-                class="field-input"
+                class="h-[42px] w-full rounded-field border border-line-strong bg-white px-3 text-sm text-ink outline-none transition duration-150 placeholder:text-soft hover:border-[#c3d3bb] focus:border-moss-600 focus:shadow-[0_0_0_3px_rgba(63,125,44,0.12)] aria-invalid:border-[#dcaeaa]"
               />
-              <p id="watering-error" class="hidden field-error"></p>
+              <p id="watering-error" class="mt-1.5 hidden text-[12.5px] text-danger"></p>
             </div>
 
-            <div class="form-field">
-              <label for="plant-quantity">Quantité</label>
+            <div class="flex flex-col">
+              <label for="plant-quantity" class="mb-1.5 text-[12.5px] font-semibold text-[#33463a]">Quantité</label>
               <input
                 id="plant-quantity"
                 name="quantity"
@@ -357,13 +428,13 @@
                 required
                 aria-describedby="quantity-error"
                 aria-invalid="false"
-                class="field-input"
+                class="h-[42px] w-full rounded-field border border-line-strong bg-white px-3 text-sm text-ink outline-none transition duration-150 placeholder:text-soft hover:border-[#c3d3bb] focus:border-moss-600 focus:shadow-[0_0_0_3px_rgba(63,125,44,0.12)] aria-invalid:border-[#dcaeaa]"
               />
-              <p id="quantity-error" class="hidden field-error"></p>
+              <p id="quantity-error" class="mt-1.5 hidden text-[12.5px] text-danger"></p>
             </div>
 
-            <div class="form-field">
-              <label for="plant-price">Prix (DH)</label>
+            <div class="flex flex-col">
+              <label for="plant-price" class="mb-1.5 text-[12.5px] font-semibold text-[#33463a]">Prix (DH)</label>
               <input
                 id="plant-price"
                 name="price"
@@ -373,15 +444,15 @@
                 required
                 aria-describedby="price-error"
                 aria-invalid="false"
-                class="field-input"
+                class="h-[42px] w-full rounded-field border border-line-strong bg-white px-3 text-sm text-ink outline-none transition duration-150 placeholder:text-soft hover:border-[#c3d3bb] focus:border-moss-600 focus:shadow-[0_0_0_3px_rgba(63,125,44,0.12)] aria-invalid:border-[#dcaeaa]"
               />
-              <p id="price-error" class="hidden field-error"></p>
+              <p id="price-error" class="mt-1.5 hidden text-[12.5px] text-danger"></p>
             </div>
 
-            <div class="form-field form-field-wide">
-              <label for="plant-image">
+            <div class="col-span-2 flex flex-col max-sm:col-span-1">
+              <label for="plant-image" class="mb-1.5 text-[12.5px] font-semibold text-[#33463a]">
                 Image
-                <span class="label-hint">(facultatif)</span>
+                <span class="font-normal text-soft">(facultatif)</span>
               </label>
               <input
                 id="plant-image"
@@ -390,35 +461,84 @@
                 accept="image/jpeg,image/png,image/webp"
                 aria-describedby="image-help image-error"
                 aria-invalid="false"
-                class="field-input field-file"
+                class="w-full rounded-field border border-line-strong bg-white px-2.5 py-2 text-[13px] text-muted outline-none transition duration-150 file:mr-2.5 file:rounded-[8px] file:border-0 file:bg-leaf-100 file:px-2.5 file:py-1.5 file:text-[12.5px] file:font-semibold file:text-moss-700 hover:file:bg-[#e0edda]"
               />
-              <p id="image-help" class="field-help">
+              <p id="image-help" class="mt-1.5 text-xs text-soft">
                 JPEG, PNG ou WebP — 5 Mo maximum.
               </p>
-              <p id="image-error" class="hidden field-error"></p>
-              <div id="image-preview-container" class="hidden preview">
+              <p id="image-error" class="mt-1.5 hidden text-[12.5px] text-danger"></p>
+              <div id="image-preview-container" class="mt-3 hidden">
                 <img
                   id="image-preview"
                   alt="Aperçu de l'image sélectionnée"
-                  class="preview-image"
+                  class="h-[140px] w-full rounded-tile border border-line object-cover"
                 />
               </div>
             </div>
           </div>
 
-          <p id="form-error" class="hidden form-error" role="alert"></p>
+          <p id="form-error" class="mt-3.5 hidden text-[13px] text-danger" role="alert"></p>
 
-          <div class="modal-actions">
-            <button type="button" id="cancel-form" class="button">
+          <div class="mt-[22px] flex justify-end gap-2.5 max-sm:[&>button]:flex-1">
+            <button type="button" id="cancel-form" class="inline-flex h-[38px] cursor-pointer items-center justify-center gap-2 rounded-field border border-line-strong bg-white px-4 text-[13.5px] font-semibold text-[#33463a] transition duration-150 enabled:hover:border-[#c3d3bb] enabled:hover:bg-leaf-50 enabled:hover:text-moss-700">
               Annuler
             </button>
-            <button id="plant-form-submit" type="submit" class="button button-primary">
+            <button id="plant-form-submit" type="submit" class="inline-flex h-[38px] cursor-pointer items-center justify-center gap-2 rounded-field border border-moss-700 bg-moss-700 px-4 text-[13.5px] font-semibold text-white transition duration-150 enabled:hover:border-[#275620] enabled:hover:bg-[#275620] enabled:hover:text-white">
               Ajouter
             </button>
           </div>
         </form>
+    </dialog>
+
+    <dialog
+      id="confirm-dialog"
+      aria-labelledby="confirm-title"
+      aria-describedby="confirm-message"
+      class="m-auto w-[calc(100%-2rem)] max-w-[420px] rounded-card border-0 bg-white p-0 text-ink shadow-[0_24px_60px_-30px_rgba(12,30,18,0.45)] backdrop:bg-[rgba(16,30,20,0.45)] backdrop:backdrop-blur-[2px]"
+    >
+      <div class="p-6 max-sm:p-5">
+        <div class="flex items-start gap-3.5">
+          <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-danger-bg text-lg text-danger">
+            <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+          </span>
+          <div>
+            <h2 id="confirm-title" class="m-0 text-base font-semibold tracking-[-0.01em] text-ink">
+              Supprimer cette plante ?
+            </h2>
+            <p id="confirm-message" class="mt-1.5 text-[13.5px] leading-relaxed text-muted">
+              Cette action est définitive.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-6 flex justify-end gap-2.5 max-sm:[&>button]:flex-1">
+          <button
+            id="confirm-cancel"
+            type="button"
+            class="inline-flex h-[38px] cursor-pointer items-center justify-center rounded-field border border-line-strong bg-white px-4 text-[13.5px] font-semibold text-[#33463a] transition duration-150 hover:border-[#c3d3bb] hover:bg-leaf-50 hover:text-moss-700"
+          >
+            Annuler
+          </button>
+          <button
+            id="confirm-delete"
+            type="button"
+            class="inline-flex h-[38px] cursor-pointer items-center justify-center rounded-field border border-[#a13a3a] bg-[#b34242] px-4 text-[13.5px] font-semibold text-white transition duration-150 hover:border-[#963636] hover:bg-[#963636]"
+          >
+            Supprimer
+          </button>
+        </div>
       </div>
-    </section>
+    </dialog>
+
+    <div
+      id="toast"
+      role="status"
+      aria-live="polite"
+      class="pointer-events-none fixed bottom-5 left-1/2 z-[60] flex -translate-x-1/2 translate-y-3 items-center gap-2 rounded-full bg-forest-900 px-5 py-3 text-[13.5px] font-medium text-white opacity-0 shadow-[0_20px_40px_-20px_rgba(12,30,18,0.6)] transition duration-200"
+    >
+      <i id="toast-icon" class="fa-solid fa-circle-check text-[#9fd18d]" aria-hidden="true"></i>
+      <span id="toast-message"></span>
+    </div>
 
     <script type="module" src="/src/main.js"></script>
   </body>

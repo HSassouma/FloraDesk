@@ -32,16 +32,16 @@ function appliquerModeFormulaire(modification) {
   }
 }
 
-function creerPlaceholderImage(message) {
+function creerPlaceholderImage(message, classes = 'flex h-44 w-full items-center justify-center bg-leaf-50 text-sm text-muted') {
   const placeholder = document.createElement('div')
-  placeholder.className = 'w-full h-48 bg-green-50 flex items-center justify-center text-sm text-gray-500'
+  placeholder.className = classes
   placeholder.textContent = message
   return placeholder
 }
 
 export function createCard(plant) {
   const card = document.createElement('article')
-  card.className = 'bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-md transition'
+  card.className = 'flex flex-col overflow-hidden rounded-card border border-line bg-surface shadow-soft transition duration-150 hover:border-line-strong hover:shadow-lift'
 
   let media
 
@@ -49,7 +49,7 @@ export function createCard(plant) {
     media = document.createElement('img')
     media.src = plant.image
     media.alt = `Photo de ${plant.name}`
-    media.className = 'w-full h-48 object-cover'
+    media.className = 'h-44 w-full object-cover'
 
     media.addEventListener('error', () => {
       media.replaceWith(creerPlaceholderImage('Photo indisponible'))
@@ -59,57 +59,62 @@ export function createCard(plant) {
   }
 
   const content = document.createElement('div')
-  content.className = 'p-5'
+  content.className = 'flex flex-1 flex-col p-4'
 
   const name = document.createElement('h3')
-  name.className = 'text-lg font-semibold text-gray-800'
+  name.className = 'text-[15px] font-semibold tracking-[-0.01em] text-ink'
   name.textContent = plant.name
 
   const scientificName = document.createElement('p')
-  scientificName.className = 'text-sm italic text-gray-500'
+  scientificName.className = 'mt-1 text-[12.5px] italic text-soft'
   scientificName.textContent = plant.scientificName
 
   const category = document.createElement('span')
-  category.className = 'inline-block mt-3 rounded-full bg-green-100 px-3 py-1 text-sm text-green-700'
+  category.className = 'mt-2.5 inline-block self-start rounded-full bg-leaf-100 px-2.5 py-1 text-[11.5px] font-semibold text-moss-700'
   category.textContent = plant.category
 
   const exposure = document.createElement('p')
-  exposure.className = 'mt-3 text-sm text-gray-600'
+  exposure.className = 'mt-3 text-[13px] text-muted'
   exposure.textContent = `Exposition : ${plant.exposition}`
 
   const quantity = document.createElement('p')
-  quantity.className = 'mt-2 text-sm text-gray-600'
+  quantity.className = 'mt-2 text-[13px] text-muted'
   quantity.textContent = `Quantité : ${plant.quantity}`
 
   const price = document.createElement('p')
-  price.className = 'mt-3 font-bold text-green-700'
+  price.className = 'mt-2.5 text-[15px] font-semibold text-moss-700 tabular-nums'
   price.textContent = `${plant.price} DH`
 
   content.append(name, scientificName, category, exposure, quantity, price)
 
   if (plant.quantity <= 5) {
     const badge = document.createElement('span')
-    badge.className = 'inline-block mt-2 rounded-full bg-red-100 px-3 py-1 text-sm text-red-600'
+    badge.className = 'mt-2 inline-block self-start rounded-full bg-danger-bg px-2.5 py-1 text-[11.5px] font-semibold text-danger'
     badge.textContent = 'Stock critique'
     content.appendChild(badge)
   }
-const actions = document.createElement('div')
-actions.className = 'flex gap-3 mt-5'
 
-const editButton = document.createElement('button')
-editButton.textContent = 'Modifier'
-editButton.className = 'flex-1 rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700 transition'
-editButton.dataset.id = plant.id
-editButton.addEventListener('click', () => {
-  afficherModification(editButton.dataset.id, plant)
-})
-const deleteButton = document.createElement('button')
-deleteButton.textContent = 'Supprimer'
-deleteButton.className = 'delete-plant flex-1 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 transition'
-deleteButton.dataset.id = plant.id
-actions.append(editButton,deleteButton)
+  const actions = document.createElement('div')
+  actions.className = 'mt-auto flex gap-3 pt-4'
 
-content.appendChild(actions)
+  const editButton = document.createElement('button')
+  editButton.type = 'button'
+  editButton.textContent = 'Modifier'
+  editButton.className = 'h-9 flex-1 cursor-pointer rounded-field border border-transparent bg-moss-700 px-3 text-[13px] font-semibold text-white transition-colors duration-150 hover:bg-[#275620]'
+  editButton.dataset.id = plant.id
+  editButton.addEventListener('click', () => {
+    afficherModification(editButton.dataset.id, plant)
+  })
+
+  const deleteButton = document.createElement('button')
+  deleteButton.type = 'button'
+  deleteButton.textContent = 'Supprimer'
+  deleteButton.className = 'delete-plant h-9 flex-1 cursor-pointer rounded-field border border-[#f0d6d3] bg-white px-3 text-[13px] font-semibold text-danger transition-colors duration-150 hover:border-[#e6bfbb] hover:bg-danger-bg'
+  deleteButton.dataset.id = plant.id
+
+  actions.append(editButton, deleteButton)
+
+  content.appendChild(actions)
   card.append(media, content)
 
   return card
@@ -436,7 +441,6 @@ export async function ajouterPlant(plants) {
 
   plants.push(newPlant)
 
-  // Afficher la page qui contient la nouvelle plante
   pageActuelle = Math.ceil(plants.length / PLANTES_PAR_PAGE)
 
   displayPlants(plants)
@@ -629,20 +633,39 @@ error.classList.remove("hidden")
 }
 
 export function afficherAlert(plants){
-  const alert=plants.filter(plant=>{
-    return plant.quantity<=5
-  })
-  const container=document.querySelector("#stock-alerts")
-  container.innerHTML=""
-  if(alerts.length===0){
-    container.textContent="Aucun plante à réapprovisionner."
+ const container = document.querySelector("#stock-alerts")
+
+  const alertes = plants.filter(plant => plant.quantity <= 5)
+
+  container.innerHTML = ""
+
+  if (alertes.length === 0) {
+    container.textContent = "Aucune plante à réapprovisionner."
     return
   }
-alert.forEach(p=>{
-  const div=document.createElement("div")
-  div.innerHTML=` <p>${plant.name}</p>
-      <span>Stock restant : ${plant.quantity}</span>`
-      container.appendChild(div)
+
+  alertes.forEach(plant => {
+    const div = document.createElement("div")
+    div.className = "min-w-0 flex-1 basis-[140px] rounded-field border border-[#eee8dc] bg-[#f8f5ef] p-3"
+
+    const info = document.createElement("div")
+
+    const name = document.createElement("p")
+    name.className = "mb-2 text-[13px] font-semibold text-ink"
+    name.textContent = plant.name
+
+    const quantity = document.createElement("span")
+    quantity.className = "text-[11px] text-muted"
+    quantity.textContent = `Stock restant : ${plant.quantity}`
+
+    info.append(name, quantity)
+
+    const badge = document.createElement("span")
+    badge.className = "mt-2 inline-block rounded-[5px] bg-[#fef3c7] px-1.5 py-1 text-[11px] text-[#b45309]"
+    badge.textContent = "Stock critique"
+
+    div.append(info, badge)
+    container.appendChild(div)
 }
 
 )
