@@ -323,3 +323,15 @@ document.querySelector('#city-input').addEventListener('keydown', (event) => {
 initialiserFormulaire()
 initialiserConfirmation()
 chargerInventaire()
+function prixEleve(){
+  const cards=document.querySelectorAll("article")
+  const max=0
+  console.log(cards)
+  cards.forEach((card)=>{
+    if(Number(card.querySelector("p").textContent)>max){
+      max=Number(card.querySelector("p").textContent)
+    }
+    console.log(max)
+})
+}
+prixEleve()

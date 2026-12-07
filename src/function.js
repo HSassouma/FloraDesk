@@ -187,7 +187,7 @@ function createCard(plant) {
   quantite.append(quantiteLabel, quantiteValeur)
 
   const price = document.createElement('p')
-  price.className = 'm-0 text-[15px] font-semibold text-moss-700 tabular-nums'
+  price.className = 'prix m-0 text-[15px] font-semibold text-moss-700 tabular-nums'
   price.textContent = formaterPrix(plant.price)
 
   footer.append(quantite, price)
